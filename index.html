@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enzymatic Games — Estudio de videojuegos</title>
+<meta name="description" content="Enzymatic Games: pequeñas reacciones, grandes juegos. Estudio independiente de videojuegos.">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Tubo conductor: recorre toda la página conectando cada sección, como una cadena enzimática -->
+<svg class="pipeline" width="100%" viewBox="0 0 100 2400" preserveAspectRatio="none" aria-hidden="true">
+  <path id="pipelinePath" d="M 50 0 L 50 2400" />
+</svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#inicio" class="brand">
+      <img src="assets/logo.webp" alt="Enzymatic Games" class="brand-logo">
+      <span class="brand-name">Enzymatic<span class="brand-name-accent">Games</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-nosotros">Sobre nosotros</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#contacto" class="nav-cta">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Estudio independiente de videojuegos</p>
+        <h1>Pequeñas reacciones. <span class="text-mint">Grandes juegos.</span></h1>
+        <p class="hero-sub">Mezclamos mecánicas simples hasta que catalizan algo que no puedes soltar. Así diseñamos en Enzymatic Games.</p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+          <a href="#contacto" class="btn btn-ghost">Hablemos</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <img src="assets/banner.jpg" alt="Mascota de Enzymatic Games rodeada de moléculas, tubos de laboratorio y controles de videojuego" class="hero-banner">
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros" class="section station">
+    <div class="container">
+      <div class="station-marker" aria-hidden="true">
+        <span class="bead bead-mint"></span>
+      </div>
+      <p class="eyebrow reveal">Sobre nosotros</p>
+      <h2 class="reveal">Un estudio chiquito, pensado como un laboratorio</h2>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>Enzymatic Games nació de una idea simple: los mejores juegos, como las mejores enzimas, no necesitan ser complicados para generar una reacción enorme. Tomamos una mecánica pequeña, la combinamos con la correcta, y dejamos que el resultado sorprenda.</p>
+          <p>Somos un equipo independiente que diseña, programa y dibuja desde cero, con la misma curiosidad con la que se ve una reacción química bajo el microscopio: con ganas de entender qué pasa si juntamos esto con aquello.</p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Independiente</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Ideas en el tintero</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">1</span>
+            <span class="stat-label">Mascota verde y burbujeante</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="section station alt">
+    <div class="container">
+      <div class="station-marker" aria-hidden="true">
+        <span class="bead bead-orange"></span>
+      </div>
+      <p class="eyebrow reveal">Catálogo</p>
+      <h2 class="reveal">Nuestras reacciones en proceso</h2>
+      <p class="section-sub reveal">Esto es contenido de ejemplo — reemplázalo con tus juegos reales, capturas y enlaces a tiendas.</p>
+
+      <div class="game-grid">
+        <article class="game-card reveal">
+          <div class="game-thumb game-thumb-1" aria-hidden="true"></div>
+          <div class="game-body">
+            <span class="game-tag">Puzzle</span>
+            <h3>Catálisis</h3>
+            <p>Combina elementos para desbloquear reacciones en cadena en este puzzle de física relajante.</p>
+            <a href="#" class="game-link">Más información →</a>
+          </div>
+        </article>
+
+        <article class="game-card reveal">
+          <div class="game-thumb game-thumb-2" aria-hidden="true"></div>
+          <div class="game-body">
+            <span class="game-tag">Plataformas</span>
+            <h3>Cadena de Reacción</h3>
+            <p>Salta, rebota y combina poderes en un plataformero colorido con un mundo vivo que reacciona contigo.</p>
+            <a href="#" class="game-link">Más información →</a>
+          </div>
+        </article>
+
+        <article class="game-card reveal">
+          <div class="game-thumb game-thumb-3" aria-hidden="true"></div>
+          <div class="game-body">
+            <span class="game-tag">En desarrollo</span>
+            <h3>Próximo proyecto</h3>
+            <p>Estamos cocinando algo nuevo en el laboratorio. Síguenos en redes para ser el primero en enterarte.</p>
+            <a href="#noticias" class="game-link">Ver noticias →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section station">
+    <div class="container">
+      <div class="station-marker" aria-hidden="true">
+        <span class="bead bead-mint"></span>
+      </div>
+      <p class="eyebrow reveal">Equipo</p>
+      <h2 class="reveal">Las moléculas detrás del estudio</h2>
+      <p class="section-sub reveal">Reemplaza estas tarjetas con tu equipo real: nombres, roles y una foto o avatar.</p>
+
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-avatar avatar-mint">DG</div>
+          <h3>Diseño de juego</h3>
+          <p>Define mecánicas, balance y la sensación de cada nivel.</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar avatar-orange">PR</div>
+          <h3>Programación</h3>
+          <p>Convierte las ideas del equipo en algo que de verdad se puede jugar.</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar avatar-coral">AR</div>
+          <h3>Arte y animación</h3>
+          <p>Le da personalidad, color y vida a cada personaje y escenario.</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar avatar-mint">SO</div>
+          <h3>Sonido</h3>
+          <p>Música y efectos que hacen que cada reacción se sienta satisfactoria.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICIAS -->
+  <section id="noticias" class="section station alt">
+    <div class="container">
+      <div class="station-marker" aria-hidden="true">
+        <span class="bead bead-orange"></span>
+      </div>
+      <p class="eyebrow reveal">Noticias</p>
+      <h2 class="reveal">Del laboratorio al mundo</h2>
+      <p class="section-sub reveal">Espacio para anuncios, devlogs y novedades. Edita o agrega entradas según vayas publicando.</p>
+
+      <div class="news-grid">
+        <article class="news-card reveal">
+          <span class="news-date">Próximamente</span>
+          <h3>¡Bienvenidos a Enzymatic Games!</h3>
+          <p>Esta es nuestra primera publicación. Aquí iremos compartiendo el progreso de nuestros juegos.</p>
+        </article>
+        <article class="news-card reveal">
+          <span class="news-date">Próximamente</span>
+          <h3>Detrás de escena: nuestro proceso</h3>
+          <p>Un vistazo a cómo pasamos de una idea suelta a un prototipo jugable.</p>
+        </article>
+        <article class="news-card reveal">
+          <span class="news-date">Próximamente</span>
+          <h3>Lo que viene</h3>
+          <p>Adelantos de lo que estamos preparando en el laboratorio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section station">
+    <div class="container">
+      <div class="station-marker" aria-hidden="true">
+        <span class="bead bead-mint"></span>
+      </div>
+      <p class="eyebrow reveal">Contacto</p>
+      <h2 class="reveal">Hablemos de tu próxima reacción favorita</h2>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p>¿Tienes una idea, una propuesta o solo quieres saludar? Escríbenos.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Correo</span>
+              <a href="mailto:hola@enzymaticgames.com">hola@enzymaticgames.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Redes</span>
+              <a href="#">@enzymaticgames</a>
+            </li>
+          </ul>
+          <p class="contact-note">Edita estos datos con tu correo y redes reales.</p>
+        </div>
+        <form class="contact-form reveal" action="mailto:hola@enzymaticgames.com" method="post" enctype="text/plain">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="Nombre" required>
+
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="Correo" required>
+
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="Mensaje" rows="4" required></textarea>
+
+          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+          <p class="form-note">Este formulario abre tu cliente de correo. Para recibir mensajes directo en tu web necesitarás un servicio como Formspree (gratis) — te explico en el chat.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.webp" alt="Enzymatic Games" class="footer-logo">
+      <span>Enzymatic Games</span>
+    </div>
+    <nav class="footer-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#privacidad">Privacidad</a>
+    </nav>
+  </div>
+  <div id="privacidad" class="container privacy">
+    <h3>Política de Privacidad de World Cup Merge</h3>
+    <p class="privacy-updated">Última actualización: 30 de junio de 2026</p>
+
+    <p>EncymaticGames ("nosotros") ha desarrollado la aplicación World Cup Merge (en adelante, la "Aplicación") como una aplicación gratuita. Este servicio es ofrecido sin coste y está pensado para usarse tal como se proporciona.</p>
+    <p>Esta página se usa para informar a los usuarios sobre nuestras políticas respecto a la recopilación, el uso y la divulgación de información personal para quienes deciden usar nuestra Aplicación.</p>
+
+    <h4>Información que recopilamos</h4>
+    <p>La Aplicación utiliza servicios de terceros que pueden recopilar información usada para identificarte, incluyendo:</p>
+    <ul>
+      <li>Identificador de publicidad (Advertising ID)</li>
+      <li>Datos de uso de la aplicación</li>
+      <li>Información del dispositivo (modelo, sistema operativo, idioma)</li>
+    </ul>
+
+    <h4>Uso de anuncios (Google AdMob)</h4>
+    <p>Esta Aplicación usa Google AdMob para mostrar anuncios. AdMob puede recopilar y usar datos según se describe en la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</p>
+    <p>Google puede usar el identificador de publicidad de tu dispositivo para mostrar anuncios personalizados según tus intereses. Puedes optar por no recibir anuncios personalizados desde la configuración de tu dispositivo Android (Configuración &gt; Google &gt; Anuncios).</p>
+
+    <h4>Servicios de terceros</h4>
+    <p>La Aplicación utiliza servicios de terceros que pueden recopilar información para identificarte:</p>
+    <ul>
+      <li>Google Play Services</li>
+      <li>Google AdMob</li>
+    </ul>
+
+    <p>Enlaces a las políticas de privacidad de los proveedores de servicios de terceros usados por la Aplicación:</p>
+    <ul>
+      <li>Google Play Services: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>Google AdMob: <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
+    </ul>
+
+    <h4>Datos de menores</h4>
+    <p>Esta Aplicación no está dirigida específicamente a menores de 13 años. No recopilamos a sabiendas información de identificación personal de niños menores de 13 años.</p>
+
+    <h4>Seguridad</h4>
+    <p>Nos preocupamos por proteger la confidencialidad de tu información, pero recuerda que ningún método de transmisión por internet o almacenamiento electrónico es 100% seguro.</p>
+
+    <h4>Cambios a esta política de privacidad</h4>
+    <p>Podemos actualizar esta Política de Privacidad de vez en cuando. Se te recomienda revisar esta página periódicamente para ver si hay cambios.</p>
+
+    <h4>Contacto</h4>
+    <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos en: <a href="mailto:hola@enzymaticgames.com">hola@enzymaticgames.com</a></p>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> Enzymatic Games. Hecho con curiosidad y unas cuantas burbujas.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
