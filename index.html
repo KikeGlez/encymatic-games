@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1626">
 <title>Enzymatic Games — Estudio de videojuegos</title>
-<meta name="description" content="Enzymatic Games: pequeñas reacciones, grandes juegos. Estudio independiente de videojuegos.">
+<meta name="description" content="Enzymatic Games: pequeñas reacciones, grandes juegos. Estudio independiente de videojuegos. Descarga World Cup Merge y Bang Bang Shooter en Google Play.">
 <link rel="icon" href="assets/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,11 +13,6 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- Tubo conductor: recorre toda la página conectando cada sección, como una cadena enzimática -->
-<svg class="pipeline" width="100%" viewBox="0 0 100 2400" preserveAspectRatio="none" aria-hidden="true">
-  <path id="pipelinePath" d="M 50 0 L 50 2400" />
-</svg>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -29,8 +25,8 @@
     </button>
     <nav class="primary-nav" id="primaryNav">
       <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Juegos</a>
       <a href="#sobre-nosotros">Sobre nosotros</a>
-      <a href="#catalogo">Catálogo</a>
       <a href="#equipo">Equipo</a>
       <a href="#noticias">Noticias</a>
       <a href="#contacto" class="nav-cta">Contacto</a>
@@ -42,28 +38,125 @@
 
   <!-- HERO -->
   <section id="inicio" class="hero">
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-text reveal">
         <p class="eyebrow">Estudio independiente de videojuegos</p>
-        <h1>Pequeñas reacciones. <span class="text-mint">Grandes juegos.</span></h1>
+        <h1>Pequeñas reacciones.<br><span class="grad-text">Grandes juegos.</span></h1>
         <p class="hero-sub">Mezclamos mecánicas simples hasta que catalizan algo que no puedes soltar. Así diseñamos en Enzymatic Games.</p>
         <div class="hero-actions">
-          <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
-          <a href="#contacto" class="btn btn-ghost">Hablemos</a>
+          <a href="#ultimo-lanzamiento" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            Ver tráiler
+          </a>
+          <a href="#catalogo" class="btn btn-ghost">Explorar juegos</a>
         </div>
+        <ul class="hero-stats">
+          <li><strong>2</strong><span>juegos en Google Play</span></li>
+          <li><strong>100%</strong><span>independiente</span></li>
+          <li><strong>Gratis</strong><span>para jugar</span></li>
+        </ul>
       </div>
       <div class="hero-art reveal">
-        <img src="assets/banner.jpg" alt="Mascota de Enzymatic Games rodeada de moléculas, tubos de laboratorio y controles de videojuego" class="hero-banner">
+        <div class="hero-frame">
+          <img src="assets/banner-hero.jpg" alt="Mascota de Enzymatic Games rodeada de moléculas, tubos de laboratorio y controles de videojuego">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUEGOS -->
+  <section id="catalogo" class="section">
+    <div class="container">
+      <p class="eyebrow reveal">Nuestros juegos</p>
+      <h2 class="reveal">Lo último del laboratorio</h2>
+
+      <!-- Lanzamiento destacado -->
+      <article id="ultimo-lanzamiento" class="feature reveal">
+        <div class="feature-media">
+          <div class="video">
+            <button type="button" class="video-facade" data-video-id="2sxGJmA_YIQ" data-title="Tráiler de World Cup Merge" aria-label="Reproducir el tráiler de World Cup Merge">
+              <img src="https://i.ytimg.com/vi/2sxGJmA_YIQ/maxresdefault.jpg" alt="" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2sxGJmA_YIQ/hqdefault.jpg'">
+              <span class="play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <a class="video-fallback" href="https://www.youtube.com/watch?v=2sxGJmA_YIQ" target="_blank" rel="noopener">¿No carga? Míralo en YouTube →</a>
+        </div>
+
+        <div class="feature-body">
+          <span class="badge-new">Último lanzamiento</span>
+          <div class="game-head">
+            <img src="assets/wcm-icon.webp" alt="Ícono de World Cup Merge" class="game-icon" width="88" height="88">
+            <div>
+              <h3>World Cup Merge</h3>
+              <div class="chips">
+                <span class="chip">Puzzle</span>
+                <span class="chip">Android</span>
+                <span class="chip">3+</span>
+              </div>
+            </div>
+          </div>
+          <p class="feature-desc">El torneo de fútbol más adorable para tu celular. Arrastra y combina balones kawaii para evolucionarlos de novato a trofeo legendario.</p>
+          <ul class="feature-list">
+            <li>Mecánica de merge fácil de jugar y difícil de dominar</li>
+            <li>Visuales 3D adorables en tonos pastel</li>
+            <li>Sube de rango: Bronce, Plata, Oro, Platino, Diamante y Maestro</li>
+            <li>Un entrenador oso que te da consejos y celebra tus victorias</li>
+          </ul>
+          <a href="https://play.google.com/store/apps/details?id=com.encymaticgames.worldcupmerge" class="btn btn-primary btn-play" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+            Disponible en Google Play
+          </a>
+          <p class="feature-note">Gratis, con anuncios.</p>
+        </div>
+      </article>
+
+      <!-- Más juegos -->
+      <h3 class="subhead reveal">Más juegos</h3>
+      <div class="game-grid">
+        <article class="game-card reveal">
+          <div class="game-thumb">
+            <img src="https://play-lh.googleusercontent.com/y9-5Z9kH5-LHCi-pXyF8-I-FuDwGlCKNMnh3zZgPV7n1ajsJQ9fNSTWhY7jN10U7-AFIozOvD6-0xEZ4sEO7pg=w526-h296" alt="Captura de pantalla de Bang Bang Shooter" loading="lazy">
+          </div>
+          <div class="game-body">
+            <div class="chips">
+              <span class="chip">Aventura</span>
+              <span class="chip">Plataformas 2D</span>
+            </div>
+            <h3>Bang Bang Shooter</h3>
+            <p>Un shooter de plataformas 2D para un jugador. Intenta terminar todos los niveles con ayuda de varios vehículos que hacen la aventura más divertida.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.bang.bangshooter" class="game-link" target="_blank" rel="noopener">Descargar en Google Play →</a>
+          </div>
+        </article>
+
+        <article class="game-card game-card-soon reveal">
+          <div class="soon-art" aria-hidden="true">
+            <span class="bubble b1"></span>
+            <span class="bubble b2"></span>
+            <span class="bubble b3"></span>
+            <span class="soon-mark">?</span>
+          </div>
+          <div class="game-body">
+            <div class="chips">
+              <span class="chip chip-hot">En desarrollo</span>
+            </div>
+            <h3>Próximo proyecto</h3>
+            <p>Estamos cocinando algo nuevo en el laboratorio. Síguenos para ser el primero en enterarte.</p>
+            <a href="#noticias" class="game-link">Ver noticias →</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- SOBRE NOSOTROS -->
-  <section id="sobre-nosotros" class="section station">
+  <section id="sobre-nosotros" class="section section-alt">
     <div class="container">
-      <div class="station-marker" aria-hidden="true">
-        <span class="bead bead-mint"></span>
-      </div>
       <p class="eyebrow reveal">Sobre nosotros</p>
       <h2 class="reveal">Un estudio chiquito, pensado como un laboratorio</h2>
       <div class="about-grid">
@@ -89,59 +182,11 @@
     </div>
   </section>
 
-  <!-- CATÁLOGO -->
-  <section id="catalogo" class="section station alt">
-    <div class="container">
-      <div class="station-marker" aria-hidden="true">
-        <span class="bead bead-orange"></span>
-      </div>
-      <p class="eyebrow reveal">Catálogo</p>
-      <h2 class="reveal">Nuestras reacciones en proceso</h2>
-      <p class="section-sub reveal">Esto es contenido de ejemplo — reemplázalo con tus juegos reales, capturas y enlaces a tiendas.</p>
-
-      <div class="game-grid">
-        <article class="game-card reveal">
-          <div class="game-thumb game-thumb-1" aria-hidden="true"></div>
-          <div class="game-body">
-            <span class="game-tag">Puzzle</span>
-            <h3>Catálisis</h3>
-            <p>Combina elementos para desbloquear reacciones en cadena en este puzzle de física relajante.</p>
-            <a href="#" class="game-link">Más información →</a>
-          </div>
-        </article>
-
-        <article class="game-card reveal">
-          <div class="game-thumb game-thumb-2" aria-hidden="true"></div>
-          <div class="game-body">
-            <span class="game-tag">Plataformas</span>
-            <h3>Cadena de Reacción</h3>
-            <p>Salta, rebota y combina poderes en un plataformero colorido con un mundo vivo que reacciona contigo.</p>
-            <a href="#" class="game-link">Más información →</a>
-          </div>
-        </article>
-
-        <article class="game-card reveal">
-          <div class="game-thumb game-thumb-3" aria-hidden="true"></div>
-          <div class="game-body">
-            <span class="game-tag">En desarrollo</span>
-            <h3>Próximo proyecto</h3>
-            <p>Estamos cocinando algo nuevo en el laboratorio. Síguenos en redes para ser el primero en enterarte.</p>
-            <a href="#noticias" class="game-link">Ver noticias →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- EQUIPO -->
-  <section id="equipo" class="section station">
+  <section id="equipo" class="section">
     <div class="container">
-      <div class="station-marker" aria-hidden="true">
-        <span class="bead bead-mint"></span>
-      </div>
       <p class="eyebrow reveal">Equipo</p>
       <h2 class="reveal">Las moléculas detrás del estudio</h2>
-      <p class="section-sub reveal">Reemplaza estas tarjetas con tu equipo real: nombres, roles y una foto o avatar.</p>
 
       <div class="team-grid">
         <div class="team-card reveal">
@@ -160,7 +205,7 @@
           <p>Le da personalidad, color y vida a cada personaje y escenario.</p>
         </div>
         <div class="team-card reveal">
-          <div class="team-avatar avatar-mint">SO</div>
+          <div class="team-avatar avatar-blue">SO</div>
           <h3>Sonido</h3>
           <p>Música y efectos que hacen que cada reacción se sienta satisfactoria.</p>
         </div>
@@ -169,20 +214,16 @@
   </section>
 
   <!-- NOTICIAS -->
-  <section id="noticias" class="section station alt">
+  <section id="noticias" class="section section-alt">
     <div class="container">
-      <div class="station-marker" aria-hidden="true">
-        <span class="bead bead-orange"></span>
-      </div>
       <p class="eyebrow reveal">Noticias</p>
       <h2 class="reveal">Del laboratorio al mundo</h2>
-      <p class="section-sub reveal">Espacio para anuncios, devlogs y novedades. Edita o agrega entradas según vayas publicando.</p>
 
       <div class="news-grid">
         <article class="news-card reveal">
-          <span class="news-date">Próximamente</span>
-          <h3>¡Bienvenidos a Enzymatic Games!</h3>
-          <p>Esta es nuestra primera publicación. Aquí iremos compartiendo el progreso de nuestros juegos.</p>
+          <span class="news-date">25 ago 2026</span>
+          <h3>Actualización de World Cup Merge</h3>
+          <p>Lanzamos una actualización técnica para cumplir con los requisitos más recientes de Android.</p>
         </article>
         <article class="news-card reveal">
           <span class="news-date">Próximamente</span>
@@ -199,11 +240,8 @@
   </section>
 
   <!-- CONTACTO -->
-  <section id="contacto" class="section station">
+  <section id="contacto" class="section">
     <div class="container">
-      <div class="station-marker" aria-hidden="true">
-        <span class="bead bead-mint"></span>
-      </div>
       <p class="eyebrow reveal">Contacto</p>
       <h2 class="reveal">Hablemos de tu próxima reacción favorita</h2>
       <div class="contact-grid">
@@ -212,16 +250,15 @@
           <ul class="contact-list">
             <li>
               <span class="contact-label">Correo</span>
-              <a href="mailto:contacto.juegospiloto@gmail.com">contacto.juegospiloto@gmail.com</a>
+              <a href="mailto:enzymaticgames@gmail.com">enzymaticgames@gmail.com</a>
             </li>
             <li>
-              <span class="contact-label">Redes</span>
-              <a href="#">@enzymaticgames</a>
+              <span class="contact-label">Google Play</span>
+              <a href="https://play.google.com/store/apps/dev?id=8690664211180598855" target="_blank" rel="noopener">Encymatic Games en Google Play</a>
             </li>
           </ul>
-          <p class="contact-note">Edita estos datos con tu correo y redes reales.</p>
         </div>
-        <form class="contact-form reveal" action="mailto:contacto.juegospiloto@gmail.com" method="post" enctype="text/plain">
+        <form class="contact-form reveal" action="mailto:enzymaticgames@gmail.com" method="post" enctype="text/plain">
           <label for="name">Nombre</label>
           <input type="text" id="name" name="Nombre" required>
 
@@ -232,7 +269,7 @@
           <textarea id="message" name="Mensaje" rows="4" required></textarea>
 
           <button type="submit" class="btn btn-primary">Enviar mensaje</button>
-          <p class="form-note">Este formulario abre tu cliente de correo. Para recibir mensajes directo en tu web necesitarás un servicio como Formspree (gratis) — te explico en el chat.</p>
+          <p class="form-note">Se abrirá tu app de correo con el mensaje listo para enviar.</p>
         </form>
       </div>
     </div>
@@ -248,7 +285,7 @@
     </div>
     <nav class="footer-nav">
       <a href="#inicio">Inicio</a>
-      <a href="#catalogo">Catálogo</a>
+      <a href="#catalogo">Juegos</a>
       <a href="#equipo">Equipo</a>
       <a href="#contacto">Contacto</a>
       <a href="#privacidad">Privacidad</a>
@@ -296,7 +333,7 @@
     <p>Podemos actualizar esta Política de Privacidad de vez en cuando. Se te recomienda revisar esta página periódicamente para ver si hay cambios.</p>
 
     <h4>Contacto</h4>
-    <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos en: <a href="mailto:contacto.juegospiloto@gmail.com">contacto.juegospiloto@gmail.com</a></p>
+    <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos en: <a href="mailto:enzymaticgames@gmail.com">enzymaticgames@gmail.com</a></p>
   </div>
   <div class="container footer-bottom">
     <p>© <span id="year"></span> Enzymatic Games. Hecho con curiosidad y unas cuantas burbujas.</p>
