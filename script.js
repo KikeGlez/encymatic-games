@@ -123,20 +123,10 @@ class Maquina {
     this.lienzo.focus({ preventScroll: true });
     this.andar();
   }
-  // Con `logro` no hay puntos ni derrota: son los juegos tranquilos.
-  terminar(titulo, logro) {
+  terminar(titulo) {
     if (!this.jugando) return;
     this.jugando = false;
     this.lienzo.classList.remove('jugando');
-    this.fin.classList.toggle('logro', !!logro);
-    if (logro) {
-      this.fin.querySelector('.fin-titulo').textContent = titulo;
-      this.fin.querySelector('.fin-puntos').textContent = logro;
-      this.fin.hidden = false;
-      this.fin.querySelector('[data-otra]').focus({ preventScroll: true });
-      this.aviso.textContent = 'Pronto habrá mucho más.';
-      return;
-    }
     const nuevo = this.puntos > this.record;
     if (nuevo) {
       this.record = this.puntos;
@@ -473,6 +463,21 @@ function meter(maquina, desde) {
 }
 document.querySelectorAll('[data-maquina]').forEach(b => {
   b.addEventListener('click', () => meter(maquinas[b.dataset.maquina], b.querySelector('img')));
+});
+
+/* ---------- El taller: partidas grabadas que se repiten mientras se ven ---------- */
+document.querySelectorAll('.maquina-chica').forEach(m => {
+  const video = m.querySelector('video'), boton = m.querySelector('.pausa');
+  let parado = quieto.matches, visible = false;
+  const pon = () => {
+    if (visible && !parado) video.play().catch(() => { parado = true; pon(); }); else video.pause();
+    boton.textContent = parado ? 'Ver' : 'Pausar';
+    boton.setAttribute('aria-label', boton.getAttribute('aria-label').replace(/^\S+/, boton.textContent));
+  };
+  const cambia = () => { parado = !parado; pon(); };
+  boton.addEventListener('click', cambia);
+  video.addEventListener('click', cambia);
+  new IntersectionObserver(([v]) => { visible = v.isIntersecting; pon(); }, { rootMargin: '150px' }).observe(video);
 });
 
 /* ---------- Linterna ---------- */

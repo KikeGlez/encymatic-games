@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0D1626">
 <title>Enzymatic Games</title>
-<meta name="description" content="Estudio independiente de videojuegos para Android. Prueba World Cup Merge, Bang Bang Shooter y los juegos que vienen aquí mismo, sin instalar nada.">
+<meta name="description" content="Estudio independiente de videojuegos para Android. Prueba World Cup Merge y Bang Bang Shooter aquí mismo, sin instalar nada, y mira los juegos que vienen.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -100,26 +100,23 @@
   <section id="taller" class="sala sala-naranja">
     <div class="ancho taller">
       <h2>Estos tres siguen en el taller.</h2>
-      <p class="entrada">Todavía los estamos haciendo, pero ya puedes probar un pedacito de cada uno.</p>
+      <p class="entrada">Todavía los estamos haciendo. Lo que ves en cada pantalla es el juego de verdad.</p>
       <div class="proyectos">
         <article class="proyecto">
           <div class="ficha">
             <p class="etiqueta">En desarrollo</p>
             <h3>Brotecitos</h3>
             <p>Un jardín para relajarte. Junta plantas iguales, hazlas florecer y regálalas a tus amigos.</p>
-            <button class="boton boton-claro con-moneda" data-maquina="brotes"><img src="assets/logo-moneda.webp" alt="" width="1000" height="1000" loading="lazy">Probar Brotecitos</button>
           </div>
-          <div class="maquina maquina-chica maquina-brotes" id="maquina-brotes">
+          <div class="maquina maquina-chica maquina-brotes">
             <div class="marquesina" aria-hidden="true"><span>Brotecitos</span></div>
             <div class="pantalla">
-              <canvas id="brotes" width="660" height="880" tabindex="0" role="img" aria-label="Probadita de Brotecitos. Con teclado: flechas para moverte y espacio para tomar o soltar una planta."></canvas>
-              <div class="fin" hidden>
-                <p class="fin-titulo"></p>
-                <p class="fin-puntos"></p>
-                <button class="boton boton-claro" data-otra>Otra vez</button>
-              </div>
+              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/brotecitos.webp" aria-label="Partida de Brotecitos: se juntan plantas iguales y un zorrito recibe un girasol">
+                <source src="assets/juegos/brotecitos.mp4" type="video/mp4">
+                <source src="assets/juegos/brotecitos.webm" type="video/webm">
+              </video>
             </div>
-            <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Una probadita del juego.</p><i class="ranura"></i></div>
+            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Brotecitos">Pausar</button></div>
             <div class="base"></div>
           </div>
         </article>
@@ -128,19 +125,16 @@
             <p class="etiqueta">En desarrollo</p>
             <h3>Mila &amp; Churro</h3>
             <p>Sigue el olfato de Churro por toda la isla y desentierra tesoros perdidos con historia.</p>
-            <button class="boton boton-claro con-moneda" data-maquina="tesoros"><img src="assets/logo-moneda.webp" alt="" width="1000" height="1000" loading="lazy">Probar Mila &amp; Churro</button>
           </div>
-          <div class="maquina maquina-chica maquina-tesoros" id="maquina-tesoros">
+          <div class="maquina maquina-chica maquina-tesoros">
             <div class="marquesina" aria-hidden="true"><span>Mila &amp; Churro</span></div>
             <div class="pantalla">
-              <canvas id="tesoros" width="660" height="880" tabindex="0" role="img" aria-label="Probadita de Mila y Churro. Con teclado: flechas para elegir un lugar y espacio para mandar a Churro."></canvas>
-              <div class="fin" hidden>
-                <p class="fin-titulo"></p>
-                <p class="fin-puntos"></p>
-                <button class="boton boton-claro" data-otra>Otra vez</button>
-              </div>
+              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/mila.webp" aria-label="Partida de Mila y Churro: escarban en la isla, sale una tetera y la limpian">
+                <source src="assets/juegos/mila.mp4" type="video/mp4">
+                <source src="assets/juegos/mila.webm" type="video/webm">
+              </video>
             </div>
-            <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Una probadita del juego.</p><i class="ranura"></i></div>
+            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Mila &amp; Churro">Pausar</button></div>
             <div class="base"></div>
           </div>
         </article>
@@ -149,19 +143,16 @@
             <p class="etiqueta">En desarrollo</p>
             <h3>Farolitos</h3>
             <p>Pasea en barca de noche, junta luciérnagas y enciende las islas dormidas.</p>
-            <button class="boton boton-claro con-moneda" data-maquina="faros"><img src="assets/logo-moneda.webp" alt="" width="1000" height="1000" loading="lazy">Probar Farolitos</button>
           </div>
-          <div class="maquina maquina-chica maquina-faros" id="maquina-faros">
+          <div class="maquina maquina-chica maquina-faros">
             <div class="marquesina" aria-hidden="true"><span>Farolitos</span></div>
             <div class="pantalla">
-              <canvas id="faros" width="660" height="880" tabindex="0" role="img" aria-label="Probadita de Farolitos. Con teclado: flechas izquierda y derecha para mover la barca."></canvas>
-              <div class="fin" hidden>
-                <p class="fin-titulo"></p>
-                <p class="fin-puntos"></p>
-                <button class="boton boton-claro" data-otra>Otra vez</button>
-              </div>
+              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/farolitos.webp" aria-label="Partida de Farolitos: la barca junta luciérnagas, la isla se enciende y despierta el búho">
+                <source src="assets/juegos/farolitos.mp4" type="video/mp4">
+                <source src="assets/juegos/farolitos.webm" type="video/webm">
+              </video>
             </div>
-            <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Una probadita del juego.</p><i class="ranura"></i></div>
+            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Farolitos">Pausar</button></div>
             <div class="base"></div>
           </div>
         </article>
@@ -217,6 +208,5 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="taller.js"></script>
 </body>
 </html>

@@ -107,7 +107,6 @@ a { color: var(--link); font-weight: 800; }
 .maquina-ancha .base { height: 92px; }
 
 .fin { position: absolute; inset: 14px; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: rgba(13, 22, 38, .84); color: var(--text); text-align: center; --focus: #FFD84D; }
-.fin.logro { background: linear-gradient(rgba(13, 22, 38, .1), rgba(13, 22, 38, .88) 58%); align-content: end; padding-bottom: 28px; }
 .fin[hidden] { display: none; }
 .fin-titulo { font: 800 2.1rem/1.05 var(--titulo); }
 .fin-puntos { font: 800 1.4rem/1.2 var(--titulo); color: var(--amarillo); }
@@ -123,15 +122,15 @@ a { color: var(--link); font-weight: 800; }
 .taller > .entrada { margin-top: 18px; font-weight: 600; }
 .proyectos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 44px; }
 .proyecto { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 28px; }
-.ficha { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: 8px; font-weight: 600; }
+.ficha { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: 8px; font-weight: 600; }
 .ficha h3 { font-size: 2.1rem; line-height: 1; }
-.ficha .boton { margin-top: 10px; font-size: 1.2rem; padding-right: 22px; }
 .etiqueta { padding: 3px 14px; border-radius: 999px; background: var(--ink); color: var(--amarillo); font: 700 .95rem/1.5 var(--titulo); }
 .maquina-chica .marquesina { height: 104px; background-position: center; background-size: cover; }
 .marquesina span { font: 800 2.3rem/1 var(--titulo); color: #fff; paint-order: stroke fill; -webkit-text-stroke: 9px var(--borde); white-space: nowrap; }
 .maquina-chica .base { height: 72px; }
 .maquina-chica .tablero { gap: 14px; padding-inline: 20px; min-height: 92px; }
-.maquina-chica canvas.jugando { touch-action: none; cursor: pointer; }
+.maquina-chica video { display: block; width: 100%; height: auto; aspect-ratio: 488 / 812; border-radius: 12px; background: #24395d; cursor: pointer; }
+.pausa { min-width: 84px; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 700 1rem/1.2 var(--titulo); cursor: pointer; }
 .maquina-brotes { --m: #FF9DBA; --m2: #D9668B; --borde: #B8527F; }
 .maquina-brotes .marquesina { background-image: url('assets/juegos/br-marquesina.webp'); }
 .maquina-tesoros { --m: #8FE0E6; --m2: #46AEBB; --borde: #C24A60; }
