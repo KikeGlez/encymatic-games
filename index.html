@@ -2,341 +2,208 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0D1626">
-<title>Enzymatic Games — Estudio de videojuegos</title>
-<meta name="description" content="Enzymatic Games: pequeñas reacciones, grandes juegos. Estudio independiente de videojuegos. Descarga World Cup Merge y Bang Bang Shooter en Google Play.">
-<link rel="icon" href="assets/logo.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Enzymatic Games</title>
+<meta name="description" content="Estudio independiente de videojuegos para Android. Prueba World Cup Merge y Bang Bang Shooter aquí mismo, sin instalar nada, y mira los juegos que vienen.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enzymatic Games">
+<meta property="og:title" content="Enzymatic Games">
+<meta property="og:description" content="Pequeñas reacciones. Grandes juegos.">
+<meta property="og:url" content="https://enzymaticgames.com/">
+<meta property="og:image" content="https://enzymaticgames.com/assets/redes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fuentes/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="saltar" href="#inicio">Ir al contenido</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="#inicio" class="brand">
-      <img src="assets/logo.webp" alt="Enzymatic Games" class="brand-logo">
-      <span class="brand-name">Enzymatic<span class="brand-name-accent">Games</span></span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="primary-nav" id="primaryNav">
-      <a href="#inicio">Inicio</a>
-      <a href="#catalogo">Juegos</a>
-      <a href="#sobre-nosotros">Sobre nosotros</a>
-      <a href="#equipo">Equipo</a>
-      <a href="#noticias">Noticias</a>
-      <a href="#contacto" class="nav-cta">Contacto</a>
+<header class="barra">
+  <div class="ancho">
+    <a href="#inicio" class="logo"><img src="assets/logo-horizontal.webp" alt="Enzymatic Games, inicio" width="520" height="126"></a>
+    <nav class="menu">
+      <a href="#bang-bang">Juegos</a>
+      <a href="#contacto">Contacto</a>
+      <button id="sonido" aria-pressed="true">Sonido: sí</button>
     </nav>
   </div>
 </header>
 
 <main>
-
-  <!-- HERO -->
-  <section id="inicio" class="hero">
-    <div class="orb orb-1" aria-hidden="true"></div>
-    <div class="orb orb-2" aria-hidden="true"></div>
-    <div class="orb orb-3" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-text reveal">
-        <p class="eyebrow">Estudio independiente de videojuegos</p>
-        <h1>Pequeñas reacciones.<br><span class="grad-text">Grandes juegos.</span></h1>
-        <p class="hero-sub">Mezclamos mecánicas simples hasta que catalizan algo que no puedes soltar. Así diseñamos en Enzymatic Games.</p>
-        <div class="hero-actions">
-          <a href="#ultimo-lanzamiento" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-            Ver tráiler
-          </a>
-          <a href="#catalogo" class="btn btn-ghost">Explorar juegos</a>
+  <!-- Máquina 1: World Cup Merge -->
+  <section id="inicio" class="sala sala-amarilla">
+    <div class="ancho sala-rejilla">
+      <div class="cartel">
+        <h1>Mete la moneda y juega.</h1>
+        <p class="entrada">Junta dos balones iguales, hazlos crecer y no dejes que se salgan de la portería. Prueba World Cup Merge aquí, sin instalar nada.</p>
+        <div class="monedero">
+          <button class="moneda" data-maquina="merge" aria-label="Meter la moneda y jugar World Cup Merge"><img src="assets/logo-moneda.webp" alt="" width="1000" height="1000" fetchpriority="high"></button>
+          <p class="monedero-texto"><b>Toca la moneda</b><a href="https://play.google.com/store/apps/details?id=com.encymaticgames.worldcupmerge" target="_blank" rel="noopener">O descarga el juego gratis</a></p>
         </div>
-        <ul class="hero-stats">
-          <li><strong>2</strong><span>juegos en Google Play</span></li>
-          <li><strong>100%</strong><span>independiente</span></li>
-          <li><strong>Gratis</strong><span>para jugar</span></li>
-        </ul>
+        <ol class="evolucion" aria-label="Los balones crecen de rojo a turquesa cada vez que juntas dos iguales"><li><img src="assets/juegos/balon-rojo.webp" alt="" width="256" height="256" style="width:20px"></li><li><img src="assets/juegos/balon-naranja.webp" alt="" width="256" height="256" style="width:25px"></li><li><img src="assets/juegos/balon-rosa.webp" alt="" width="256" height="256" style="width:31px"></li><li><img src="assets/juegos/balon-azul.webp" alt="" width="256" height="256" style="width:38px"></li><li><img src="assets/juegos/balon-amarillo.webp" alt="" width="256" height="256" style="width:46px"></li><li><img src="assets/juegos/balon-lima.webp" alt="" width="256" height="256" style="width:54px"></li><li><img src="assets/juegos/balon-verde.webp" alt="" width="256" height="256" style="width:63px"></li><li><img src="assets/juegos/balon-turquesa.webp" alt="" width="256" height="256" style="width:74px"></li></ol>
       </div>
-      <div class="hero-art reveal">
-        <div class="hero-frame">
-          <img src="assets/banner-hero.jpg" alt="Mascota de Enzymatic Games rodeada de moléculas, tubos de laboratorio y controles de videojuego">
+
+      <div class="maquina maquina-alta" id="maquina-merge">
+        <div class="marquesina marquesina-wcm"><img src="assets/juegos/marquesina-wcm.webp" alt="World Cup Merge" width="700" height="344"></div>
+        <div class="pantalla">
+          <canvas id="merge" width="900" height="1198" tabindex="0" role="img" aria-label="Versión mini de World Cup Merge. Con teclado: flechas para apuntar y espacio para soltar el balón."></canvas>
+          <div class="fin" hidden>
+            <p class="fin-titulo"></p>
+            <p class="fin-puntos"></p>
+            <button class="boton boton-claro" data-otra>Otra vez</button>
+            <a class="boton" href="https://play.google.com/store/apps/details?id=com.encymaticgames.worldcupmerge" target="_blank" rel="noopener">Seguir en mi celular</a>
+          </div>
         </div>
+        <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Versión mini. El juego completo está en Google Play.</p><i class="ranura"></i></div>
+        <div class="base"></div>
       </div>
     </div>
+    <div class="alfombra" aria-hidden="true"></div>
   </section>
 
-  <!-- JUEGOS -->
-  <section id="catalogo" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">Nuestros juegos</p>
-      <h2 class="reveal">Lo último del laboratorio</h2>
-
-      <!-- Lanzamiento destacado -->
-      <article id="ultimo-lanzamiento" class="feature reveal">
-        <div class="feature-media">
-          <div class="video">
-            <button type="button" class="video-facade" data-video-id="2sxGJmA_YIQ" data-title="Tráiler de World Cup Merge" aria-label="Reproducir el tráiler de World Cup Merge">
-              <img src="https://i.ytimg.com/vi/2sxGJmA_YIQ/maxresdefault.jpg" alt="" loading="lazy"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2sxGJmA_YIQ/hqdefault.jpg'">
-              <span class="play-btn" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-              </span>
-            </button>
-          </div>
-          <a class="video-fallback" href="https://www.youtube.com/watch?v=2sxGJmA_YIQ" target="_blank" rel="noopener">¿No carga? Míralo en YouTube →</a>
+  <!-- Máquina 2: Bang Bang Shooter -->
+  <section id="bang-bang" class="sala sala-turquesa">
+    <div class="ancho sala-rejilla invertida">
+      <div class="cartel">
+        <h2>Ahí vienen. ¡Apunta!</h2>
+        <p class="entrada">Toca a los monstruos antes de que lleguen a ti. En Bang Bang Shooter también saltas, vuelas y manejas para terminar cada nivel.</p>
+        <div class="acciones">
+          <button class="boton con-moneda" data-maquina="bang"><img src="assets/logo-moneda.webp" alt="" width="1000" height="1000">Jugar aquí</button>
+          <a class="boton boton-linea" href="https://play.google.com/store/apps/details?id=com.bang.bangshooter" target="_blank" rel="noopener">Descargar en Google Play</a>
         </div>
+      </div>
 
-        <div class="feature-body">
-          <span class="badge-new">Último lanzamiento</span>
-          <div class="game-head">
-            <img src="assets/wcm-icon.webp" alt="Ícono de World Cup Merge" class="game-icon" width="88" height="88">
-            <div>
-              <h3>World Cup Merge</h3>
-              <div class="chips">
-                <span class="chip">Puzzle</span>
-                <span class="chip">Android</span>
-                <span class="chip">3+</span>
-              </div>
+      <div class="maquina maquina-ancha" id="maquina-bang">
+        <div class="marquesina marquesina-bang"><img src="assets/juegos/logo-bang-bang.webp" alt="Bang Bang Shooter" width="424" height="140"></div>
+        <div class="pantalla">
+          <canvas id="bang" width="930" height="588" tabindex="0" role="img" aria-label="Versión mini de Bang Bang Shooter. Con teclado: flechas para apuntar y espacio para disparar."></canvas>
+          <div class="fin" hidden>
+            <p class="fin-titulo"></p>
+            <p class="fin-puntos"></p>
+            <button class="boton boton-claro" data-otra>Otra vez</button>
+            <a class="boton" href="https://play.google.com/store/apps/details?id=com.bang.bangshooter" target="_blank" rel="noopener">Seguir en mi celular</a>
+          </div>
+        </div>
+        <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Versión mini. El juego completo está en Google Play.</p><i class="ranura"></i></div>
+        <div class="base"></div>
+      </div>
+    </div>
+    <div class="alfombra" aria-hidden="true"></div>
+  </section>
+
+  <!-- El taller: juegos en desarrollo. Cuando uno salga, cambia su etiqueta y agrégale el enlace a la tienda. -->
+  <section id="taller" class="sala sala-naranja">
+    <div class="ancho taller">
+      <h2>Estos tres siguen en el taller.</h2>
+      <p class="entrada">Todavía los estamos haciendo. Lo que ves en cada pantalla es el juego de verdad.</p>
+      <div class="proyectos">
+        <article class="proyecto">
+          <div class="ficha">
+            <p class="etiqueta">En desarrollo</p>
+            <h3>Brotecitos</h3>
+            <p>Un jardín para relajarte. Junta plantas iguales, hazlas florecer y regálalas a tus amigos.</p>
+          </div>
+          <div class="maquina maquina-chica maquina-brotes">
+            <div class="marquesina" aria-hidden="true"><span>Brotecitos</span></div>
+            <div class="pantalla">
+              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/brotecitos.webp" aria-label="Partida de Brotecitos: se juntan plantas iguales y un zorrito recibe un girasol">
+                <source src="assets/juegos/brotecitos.mp4" type="video/mp4">
+                <source src="assets/juegos/brotecitos.webm" type="video/webm">
+              </video>
             </div>
+            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Brotecitos">Pausar</button></div>
+            <div class="base"></div>
           </div>
-          <p class="feature-desc">El torneo de fútbol más adorable para tu celular. Arrastra y combina balones kawaii para evolucionarlos de novato a trofeo legendario.</p>
-          <ul class="feature-list">
-            <li>Mecánica de merge fácil de jugar y difícil de dominar</li>
-            <li>Visuales 3D adorables en tonos pastel</li>
-            <li>Sube de rango: Bronce, Plata, Oro, Platino, Diamante y Maestro</li>
-            <li>Un entrenador oso que te da consejos y celebra tus victorias</li>
-          </ul>
-          <a href="https://play.google.com/store/apps/details?id=com.encymaticgames.worldcupmerge" class="btn btn-primary btn-play" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
-            Disponible en Google Play
-          </a>
-          <p class="feature-note">Gratis, con anuncios.</p>
-        </div>
-      </article>
-
-      <!-- Más juegos -->
-      <h3 class="subhead reveal">Más juegos</h3>
-      <div class="game-grid">
-        <article class="game-card reveal">
-          <div class="game-thumb">
-            <img src="https://play-lh.googleusercontent.com/y9-5Z9kH5-LHCi-pXyF8-I-FuDwGlCKNMnh3zZgPV7n1ajsJQ9fNSTWhY7jN10U7-AFIozOvD6-0xEZ4sEO7pg=w526-h296" alt="Captura de pantalla de Bang Bang Shooter" loading="lazy">
+        </article>
+        <article class="proyecto">
+          <div class="ficha">
+            <p class="etiqueta">En desarrollo</p>
+            <h3>Mila &amp; Churro</h3>
+            <p>Sigue el olfato de Churro por toda la isla y desentierra tesoros perdidos con historia.</p>
           </div>
-          <div class="game-body">
-            <div class="chips">
-              <span class="chip">Aventura</span>
-              <span class="chip">Plataformas 2D</span>
+          <div class="maquina maquina-chica maquina-tesoros">
+            <div class="marquesina" aria-hidden="true"><span>Mila &amp; Churro</span></div>
+            <div class="pantalla">
+              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/mila.webp" aria-label="Partida de Mila y Churro: escarban en la isla, sale una tetera y la limpian">
+                <source src="assets/juegos/mila.mp4" type="video/mp4">
+                <source src="assets/juegos/mila.webm" type="video/webm">
+              </video>
             </div>
-            <h3>Bang Bang Shooter</h3>
-            <p>Un shooter de plataformas 2D para un jugador. Intenta terminar todos los niveles con ayuda de varios vehículos que hacen la aventura más divertida.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.bang.bangshooter" class="game-link" target="_blank" rel="noopener">Descargar en Google Play →</a>
+            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Mila &amp; Churro">Pausar</button></div>
+            <div class="base"></div>
           </div>
         </article>
-
-        <article class="game-card game-card-soon reveal">
-          <div class="soon-art" aria-hidden="true">
-            <span class="bubble b1"></span>
-            <span class="bubble b2"></span>
-            <span class="bubble b3"></span>
-            <span class="soon-mark">?</span>
+        <article class="proyecto">
+          <div class="ficha">
+            <p class="etiqueta">En desarrollo</p>
+            <h3>Farolitos</h3>
+            <p>Pasea en barca de noche, junta luciérnagas y enciende las islas dormidas.</p>
           </div>
-          <div class="game-body">
-            <div class="chips">
-              <span class="chip chip-hot">En desarrollo</span>
+          <div class="maquina maquina-chica maquina-faros">
+            <div class="marquesina" aria-hidden="true"><span>Farolitos</span></div>
+            <div class="pantalla">
+              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/farolitos.webp" aria-label="Partida de Farolitos: la barca junta luciérnagas, la isla se enciende y despierta el búho">
+                <source src="assets/juegos/farolitos.mp4" type="video/mp4">
+                <source src="assets/juegos/farolitos.webm" type="video/webm">
+              </video>
             </div>
-            <h3>Próximo proyecto</h3>
-            <p>Estamos cocinando algo nuevo en el laboratorio. Síguenos para ser el primero en enterarte.</p>
-            <a href="#noticias" class="game-link">Ver noticias →</a>
+            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Farolitos">Pausar</button></div>
+            <div class="base"></div>
           </div>
         </article>
       </div>
     </div>
+    <div class="alfombra" aria-hidden="true"></div>
   </section>
 
-  <!-- SOBRE NOSOTROS -->
-  <section id="sobre-nosotros" class="section section-alt">
-    <div class="container">
-      <p class="eyebrow reveal">Sobre nosotros</p>
-      <h2 class="reveal">Un estudio chiquito, pensado como un laboratorio</h2>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>Enzymatic Games nació de una idea simple: los mejores juegos, como las mejores enzimas, no necesitan ser complicados para generar una reacción enorme. Tomamos una mecánica pequeña, la combinamos con la correcta, y dejamos que el resultado sorprenda.</p>
-          <p>Somos un equipo independiente que diseña, programa y dibuja desde cero, con la misma curiosidad con la que se ve una reacción química bajo el microscopio: con ganas de entender qué pasa si juntamos esto con aquello.</p>
-        </div>
-        <div class="about-stats reveal">
-          <div class="stat-card">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Independiente</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">∞</span>
-            <span class="stat-label">Ideas en el tintero</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">1</span>
-            <span class="stat-label">Mascota verde y burbujeante</span>
-          </div>
-        </div>
+  <!-- La máquina tapada: el lugar libre para el juego que sigue -->
+  <section id="proximo" class="oscuro">
+    <div class="escena" aria-hidden="true">
+      <div class="maquina maquina-alta maquina-tapada">
+        <div class="marquesina">?</div><div class="pantalla"><b>?</b></div><div class="tablero"></div><div class="base"></div>
       </div>
+      <img class="escondida" src="assets/mascota-sorpresa.webp" alt="" loading="lazy">
+      <img class="burb bu1" src="assets/burbuja-turquesa.webp" alt="" loading="lazy">
+      <img class="burb bu2" src="assets/burbuja-naranja.webp" alt="" loading="lazy">
+      <img class="burb bu3" src="assets/burbuja-verde.webp" alt="" loading="lazy">
+      <img class="burb bu4" src="assets/burbuja-azul.webp" alt="" loading="lazy">
+      <div class="alfombra"></div>
+    </div>
+    <div class="sombra" aria-hidden="true"></div>
+    <div class="ancho oscuro-texto">
+      <h2>¿Y esta máquina?</h2>
+      <p class="entrada" id="linterna-texto" role="status">Guarda el lugar del juego que sigue. Alguien se quedó escondido ahí atrás: búscalo con la linterna.</p>
+      <button class="boton boton-linea" id="luz" aria-pressed="false">Encender la luz</button>
     </div>
   </section>
 
-  <!-- EQUIPO -->
-  <section id="equipo" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">Equipo</p>
-      <h2 class="reveal">Las moléculas detrás del estudio</h2>
-
-      <div class="team-grid">
-        <div class="team-card reveal">
-          <div class="team-avatar avatar-mint">DG</div>
-          <h3>Diseño de juego</h3>
-          <p>Define mecánicas, balance y la sensación de cada nivel.</p>
-        </div>
-        <div class="team-card reveal">
-          <div class="team-avatar avatar-orange">PR</div>
-          <h3>Programación</h3>
-          <p>Convierte las ideas del equipo en algo que de verdad se puede jugar.</p>
-        </div>
-        <div class="team-card reveal">
-          <div class="team-avatar avatar-coral">AR</div>
-          <h3>Arte y animación</h3>
-          <p>Le da personalidad, color y vida a cada personaje y escenario.</p>
-        </div>
-        <div class="team-card reveal">
-          <div class="team-avatar avatar-blue">SO</div>
-          <h3>Sonido</h3>
-          <p>Música y efectos que hacen que cada reacción se sienta satisfactoria.</p>
+  <!-- El estudio y contacto -->
+  <section id="contacto" class="cierre">
+    <div class="ancho cierre-rejilla">
+      <div>
+        <h2>Probamos cada juego hasta que no lo podemos soltar.</h2>
+        <p class="entrada">Somos un estudio independiente. Diseñamos, programamos, dibujamos y ponemos el sonido. ¿Encontraste un error, tienes una idea o quieres escribir de nosotros?</p>
+        <p class="correo"><a href="mailto:enzymaticgames@gmail.com">enzymaticgames@gmail.com</a></p>
+        <div class="acciones">
+          <button class="boton boton-linea" id="copiar" data-correo="enzymaticgames@gmail.com">Copiar correo</button>
+          <a class="boton boton-linea" href="https://play.google.com/store/apps/dev?id=8690664211180598855" target="_blank" rel="noopener">Todos los juegos</a>
         </div>
       </div>
+      <img src="assets/mascota-feliz.webp" alt="La mascota de Enzymatic Games: una enzima turquesa con gorra verde" width="560" height="602" loading="lazy">
     </div>
   </section>
-
-  <!-- NOTICIAS -->
-  <section id="noticias" class="section section-alt">
-    <div class="container">
-      <p class="eyebrow reveal">Noticias</p>
-      <h2 class="reveal">Del laboratorio al mundo</h2>
-
-      <div class="news-grid">
-        <article class="news-card reveal">
-          <span class="news-date">25 ago 2026</span>
-          <h3>Actualización de World Cup Merge</h3>
-          <p>Lanzamos una actualización técnica para cumplir con los requisitos más recientes de Android.</p>
-        </article>
-        <article class="news-card reveal">
-          <span class="news-date">Próximamente</span>
-          <h3>Detrás de escena: nuestro proceso</h3>
-          <p>Un vistazo a cómo pasamos de una idea suelta a un prototipo jugable.</p>
-        </article>
-        <article class="news-card reveal">
-          <span class="news-date">Próximamente</span>
-          <h3>Lo que viene</h3>
-          <p>Adelantos de lo que estamos preparando en el laboratorio.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto" class="section">
-    <div class="container">
-      <p class="eyebrow reveal">Contacto</p>
-      <h2 class="reveal">Hablemos de tu próxima reacción favorita</h2>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <p>¿Tienes una idea, una propuesta o solo quieres saludar? Escríbenos.</p>
-          <ul class="contact-list">
-            <li>
-              <span class="contact-label">Correo</span>
-              <a href="mailto:enzymaticgames@gmail.com">enzymaticgames@gmail.com</a>
-            </li>
-            <li>
-              <span class="contact-label">Google Play</span>
-              <a href="https://play.google.com/store/apps/dev?id=8690664211180598855" target="_blank" rel="noopener">Encymatic Games en Google Play</a>
-            </li>
-          </ul>
-        </div>
-        <form class="contact-form reveal" action="mailto:enzymaticgames@gmail.com" method="post" enctype="text/plain">
-          <label for="name">Nombre</label>
-          <input type="text" id="name" name="Nombre" required>
-
-          <label for="email">Correo</label>
-          <input type="email" id="email" name="Correo" required>
-
-          <label for="message">Mensaje</label>
-          <textarea id="message" name="Mensaje" rows="4" required></textarea>
-
-          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
-          <p class="form-note">Se abrirá tu app de correo con el mensaje listo para enviar.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <img src="assets/logo.webp" alt="Enzymatic Games" class="footer-logo">
-      <span>Enzymatic Games</span>
-    </div>
-    <nav class="footer-nav">
-      <a href="#inicio">Inicio</a>
-      <a href="#catalogo">Juegos</a>
-      <a href="#equipo">Equipo</a>
-      <a href="#contacto">Contacto</a>
-      <a href="#privacidad">Privacidad</a>
-    </nav>
-  </div>
-  <div id="privacidad" class="container privacy">
-    <h3>Política de Privacidad de World Cup Merge</h3>
-    <p class="privacy-updated">Última actualización: 30 de junio de 2026</p>
-
-    <p>EncymaticGames ("nosotros") ha desarrollado la aplicación World Cup Merge (en adelante, la "Aplicación") como una aplicación gratuita. Este servicio es ofrecido sin coste y está pensado para usarse tal como se proporciona.</p>
-    <p>Esta página se usa para informar a los usuarios sobre nuestras políticas respecto a la recopilación, el uso y la divulgación de información personal para quienes deciden usar nuestra Aplicación.</p>
-
-    <h4>Información que recopilamos</h4>
-    <p>La Aplicación utiliza servicios de terceros que pueden recopilar información usada para identificarte, incluyendo:</p>
-    <ul>
-      <li>Identificador de publicidad (Advertising ID)</li>
-      <li>Datos de uso de la aplicación</li>
-      <li>Información del dispositivo (modelo, sistema operativo, idioma)</li>
-    </ul>
-
-    <h4>Uso de anuncios (Google AdMob)</h4>
-    <p>Esta Aplicación usa Google AdMob para mostrar anuncios. AdMob puede recopilar y usar datos según se describe en la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</p>
-    <p>Google puede usar el identificador de publicidad de tu dispositivo para mostrar anuncios personalizados según tus intereses. Puedes optar por no recibir anuncios personalizados desde la configuración de tu dispositivo Android (Configuración &gt; Google &gt; Anuncios).</p>
-
-    <h4>Servicios de terceros</h4>
-    <p>La Aplicación utiliza servicios de terceros que pueden recopilar información para identificarte:</p>
-    <ul>
-      <li>Google Play Services</li>
-      <li>Google AdMob</li>
-    </ul>
-
-    <p>Enlaces a las políticas de privacidad de los proveedores de servicios de terceros usados por la Aplicación:</p>
-    <ul>
-      <li>Google Play Services: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-      <li>Google AdMob: <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
-    </ul>
-
-    <h4>Datos de menores</h4>
-    <p>Esta Aplicación no está dirigida específicamente a menores de 13 años. No recopilamos a sabiendas información de identificación personal de niños menores de 13 años.</p>
-
-    <h4>Seguridad</h4>
-    <p>Nos preocupamos por proteger la confidencialidad de tu información, pero recuerda que ningún método de transmisión por internet o almacenamiento electrónico es 100% seguro.</p>
-
-    <h4>Cambios a esta política de privacidad</h4>
-    <p>Podemos actualizar esta Política de Privacidad de vez en cuando. Se te recomienda revisar esta página periódicamente para ver si hay cambios.</p>
-
-    <h4>Contacto</h4>
-    <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos en: <a href="mailto:enzymaticgames@gmail.com">enzymaticgames@gmail.com</a></p>
-  </div>
-  <div class="container footer-bottom">
-    <p>© <span id="year"></span> Enzymatic Games. Hecho con curiosidad y unas cuantas burbujas.</p>
+<footer class="pie">
+  <div class="ancho">
+    <img src="assets/logo-horizontal.webp" alt="Enzymatic Games" width="520" height="126" loading="lazy">
+    <a href="privacidad.html">Política de privacidad</a>
+    <p>© 2026 Enzymatic Games</p>
   </div>
 </footer>
 
