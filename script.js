@@ -123,10 +123,20 @@ class Maquina {
     this.lienzo.focus({ preventScroll: true });
     this.andar();
   }
-  terminar(titulo) {
+  // Con `logro` no hay puntos ni derrota: son los juegos tranquilos.
+  terminar(titulo, logro) {
     if (!this.jugando) return;
     this.jugando = false;
     this.lienzo.classList.remove('jugando');
+    this.fin.classList.toggle('logro', !!logro);
+    if (logro) {
+      this.fin.querySelector('.fin-titulo').textContent = titulo;
+      this.fin.querySelector('.fin-puntos').textContent = logro;
+      this.fin.hidden = false;
+      this.fin.querySelector('[data-otra]').focus({ preventScroll: true });
+      this.aviso.textContent = 'Pronto habrá mucho más.';
+      return;
+    }
     const nuevo = this.puntos > this.record;
     if (nuevo) {
       this.record = this.puntos;
@@ -467,7 +477,7 @@ document.querySelectorAll('[data-maquina]').forEach(b => {
 
 /* ---------- Linterna ---------- */
 const oscuro = $('proximo'), escondida = oscuro.querySelector('.escondida'), textoLinterna = $('linterna-texto');
-function encontrada() { textoLinterna.textContent = '¡Me encontraste! Vuelve pronto: aquí se va a encender algo nuevo.'; }
+function encontrada() { textoLinterna.textContent = '¡Me encontraste! Vuelve pronto: aquí se va a encender otro juego.'; }
 oscuro.addEventListener('pointermove', alumbrar);
 oscuro.addEventListener('pointerdown', alumbrar);
 function alumbrar(e) {

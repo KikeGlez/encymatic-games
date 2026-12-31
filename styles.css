@@ -107,6 +107,7 @@ a { color: var(--link); font-weight: 800; }
 .maquina-ancha .base { height: 92px; }
 
 .fin { position: absolute; inset: 14px; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: rgba(13, 22, 38, .84); color: var(--text); text-align: center; --focus: #FFD84D; }
+.fin.logro { background: linear-gradient(rgba(13, 22, 38, .1), rgba(13, 22, 38, .88) 58%); align-content: end; padding-bottom: 28px; }
 .fin[hidden] { display: none; }
 .fin-titulo { font: 800 2.1rem/1.05 var(--titulo); }
 .fin-puntos { font: 800 1.4rem/1.2 var(--titulo); color: var(--amarillo); }
@@ -114,6 +115,30 @@ a { color: var(--link); font-weight: 800; }
 .boton-claro:hover { background: #fff; }
 .con-moneda { padding: 4px 28px 4px 6px; gap: 12px; min-height: 68px; border-color: var(--ink); font-size: 1.375rem; }
 .con-moneda img { width: 58px; }
+
+/* El taller: juegos en desarrollo */
+.sala-naranja { background: repeating-conic-gradient(from 2deg at 50% 38%, #FB9A2B 0 9deg, #FFAE50 9deg 18deg); }
+.taller { position: relative; z-index: 1; padding-top: 72px; }
+.taller h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: .95; max-width: 14ch; }
+.taller > .entrada { margin-top: 18px; font-weight: 600; }
+.proyectos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 44px; }
+.proyecto { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 28px; }
+.ficha { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: 8px; font-weight: 600; }
+.ficha h3 { font-size: 2.1rem; line-height: 1; }
+.ficha .boton { margin-top: 10px; font-size: 1.2rem; padding-right: 22px; }
+.etiqueta { padding: 3px 14px; border-radius: 999px; background: var(--ink); color: var(--amarillo); font: 700 .95rem/1.5 var(--titulo); }
+.maquina-chica .marquesina { height: 104px; background-position: center; background-size: cover; }
+.marquesina span { font: 800 2.3rem/1 var(--titulo); color: #fff; paint-order: stroke fill; -webkit-text-stroke: 9px var(--borde); white-space: nowrap; }
+.maquina-chica .base { height: 72px; }
+.maquina-chica .tablero { gap: 14px; padding-inline: 20px; min-height: 92px; }
+.maquina-chica canvas.jugando { touch-action: none; cursor: pointer; }
+.maquina-brotes { --m: #FF9DBA; --m2: #D9668B; --borde: #B8527F; }
+.maquina-brotes .marquesina { background-image: url('assets/juegos/br-marquesina.webp'); }
+.maquina-tesoros { --m: #8FE0E6; --m2: #46AEBB; --borde: #C24A60; }
+.maquina-tesoros .marquesina { background-image: url('assets/juegos/mi-marquesina.webp'); }
+.maquina-faros { --m: #8B7BE8; --m2: #5747B5; --borde: #8A4A2C; }
+.maquina-faros .marquesina { background-image: url('assets/juegos/fa-marquesina.webp'); }
+.maquina-faros .marquesina span { color: #FFF4CF; }
 
 /* La máquina a oscuras */
 .oscuro { --x: 50%; --y: 62%; position: relative; min-height: 760px; overflow: clip; background: #05080f; touch-action: pan-y; }
@@ -160,7 +185,11 @@ a { color: var(--link); font-weight: 800; }
   .invertida .maquina { order: 0; }
   .cartel { gap: 14px; padding-bottom: 0; }
   .evolucion { display: none; }
-  .maquina-alta { max-width: 420px; }
+  .maquina-alta, .maquina-chica { max-width: 420px; }
+  .taller { padding-top: 56px; }
+  .proyectos { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .proyecto { display: block; width: min(420px, 100%); margin-inline: auto; }
+  .proyecto .maquina { margin-top: 22px; }
   .moneda { width: 112px; }
   .cierre-rejilla { grid-template-columns: 1fr; gap: 0; }
   .cierre-rejilla > div { padding-bottom: 32px; }
