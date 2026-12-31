@@ -28,17 +28,6 @@ document.querySelectorAll('[data-video-id]').forEach(tapa => {
   });
 });
 
-// Si una captura no carga, queda el nombre del juego en su lugar.
-document.querySelectorAll('img[data-respaldo]').forEach(img => {
-  const respaldo = () => {
-    const nombre = document.createElement('b');
-    nombre.textContent = img.dataset.respaldo;
-    img.replaceWith(nombre);
-  };
-  if (img.complete && img.currentSrc && !img.naturalWidth) respaldo();
-  else img.addEventListener('error', respaldo);
-});
-
 // Copiar correo
 const copiar = document.getElementById('copiar');
 copiar.addEventListener('click', async () => {
