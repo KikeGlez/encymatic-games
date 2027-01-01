@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0D1626">
 <title>Enzymatic Games</title>
-<meta name="description" content="Estudio independiente de videojuegos para Android. Prueba World Cup Merge y Bang Bang Shooter aquí mismo, sin instalar nada, y mira los juegos que vienen.">
+<meta name="description" content="Estudio independiente de videojuegos para Android. Prueba World Cup Merge aquí mismo, sin instalar nada, y mira los juegos que vienen.">
+<link rel="canonical" href="https://enzymaticgames.com/">
+<link rel="alternate" hreflang="es" href="https://enzymaticgames.com/">
+<link rel="alternate" hreflang="en" href="https://enzymaticgames.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://enzymaticgames.com/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enzymatic Games">
+<meta property="og:locale" content="es_MX">
 <meta property="og:title" content="Enzymatic Games">
-<meta property="og:description" content="Pequeñas reacciones. Grandes juegos.">
+<meta property="og:description" content="Estudio independiente de videojuegos para Android. Prueba World Cup Merge aquí mismo, sin instalar nada, y mira los juegos que vienen.">
 <meta property="og:url" content="https://enzymaticgames.com/">
 <meta property="og:image" content="https://enzymaticgames.com/assets/redes.png">
 <meta property="og:image:width" content="1200">
@@ -19,24 +24,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fuentes/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>
+// Enlaces de cuando todo vivía en una sola página.
+{ const a = { '#privacidad': 'privacidad.html', '#bang-bang': 'juegos/bang-bang-shooter/', '#taller': 'juegos/#taller', '#proximo': 'juegos/#proximo', '#contacto': 'contacto/' }[location.hash]; if (a) location.replace(a); }
+</script>
 </head>
-<body>
-<a class="saltar" href="#inicio">Ir al contenido</a>
+<body style="--pared: #FFD84D">
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="barra">
   <div class="ancho">
-    <a href="#inicio" class="logo"><img src="assets/logo-horizontal.webp" alt="Enzymatic Games, inicio" width="520" height="126"></a>
-    <nav class="menu">
-      <a href="#bang-bang">Juegos</a>
-      <a href="#contacto">Contacto</a>
+    <a href="./" class="logo"><img src="assets/logo-horizontal.webp" alt="Enzymatic Games, inicio" width="520" height="126"></a>
+    <nav class="pestanas" aria-label="Páginas"><a href="./" aria-current="page">Inicio</a><a href="juegos/">Juegos</a><a href="estudio/">Estudio</a><a href="contacto/">Contacto</a></nav>
+    <div class="ajustes">
       <button id="sonido" aria-pressed="true">Sonido: sí</button>
-    </nav>
+      <nav class="idiomas" aria-label="Idioma"><a href="./" lang="es" hreflang="es" aria-label="Español" aria-current="true">ES</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+    </div>
   </div>
 </header>
 
-<main>
-  <!-- Máquina 1: World Cup Merge -->
-  <section id="inicio" class="sala sala-amarilla">
+<main id="contenido" tabindex="-1">
+<section class="sala sala-amarilla">
     <div class="ancho sala-rejilla">
       <div class="cartel">
         <h1>Mete la moneda y juega.</h1>
@@ -66,132 +74,69 @@
     <div class="alfombra" aria-hidden="true"></div>
   </section>
 
-  <!-- Máquina 2: Bang Bang Shooter -->
-  <section id="bang-bang" class="sala sala-turquesa">
-    <div class="ancho sala-rejilla invertida">
-      <div class="cartel">
-        <h2>Ahí vienen. ¡Apunta!</h2>
-        <p class="entrada">Toca a los monstruos antes de que lleguen a ti. En Bang Bang Shooter también saltas, vuelas y manejas para terminar cada nivel.</p>
-        <div class="acciones">
-          <button class="boton con-moneda" data-maquina="bang"><img src="assets/logo-moneda.webp" alt="" width="1000" height="1000">Jugar aquí</button>
-          <a class="boton boton-linea" href="https://play.google.com/store/apps/details?id=com.bang.bangshooter" target="_blank" rel="noopener">Descargar en Google Play</a>
-        </div>
-      </div>
-
-      <div class="maquina maquina-ancha" id="maquina-bang">
-        <div class="marquesina marquesina-bang"><img src="assets/juegos/logo-bang-bang.webp" alt="Bang Bang Shooter" width="424" height="140"></div>
-        <div class="pantalla">
-          <canvas id="bang" width="930" height="588" tabindex="0" role="img" aria-label="Versión mini de Bang Bang Shooter. Con teclado: flechas para apuntar y espacio para disparar."></canvas>
-          <div class="fin" hidden>
-            <p class="fin-titulo"></p>
-            <p class="fin-puntos"></p>
-            <button class="boton boton-claro" data-otra>Otra vez</button>
-            <a class="boton" href="https://play.google.com/store/apps/details?id=com.bang.bangshooter" target="_blank" rel="noopener">Seguir en mi celular</a>
+  <section class="sala sala-turquesa">
+    <div class="ancho vestibulo">
+      <h2>Elige tu máquina.</h2>
+      <p class="entrada">Dos juegos ya están en Google Play. A los otros tres todavía los estamos haciendo.</p>
+      <ul class="fila fila-5">
+        <li><a class="mini" href="juegos/world-cup-merge/">
+          <div class="maquina maquina-mini maquina-wcm">
+            <div class="marquesina marquesina-wcm"><img src="assets/juegos/marquesina-wcm.webp" alt="" width="700" height="344"></div>
+            <div class="pantalla"><img src="assets/juegos/wcm-2.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
+            <div class="base"></div>
           </div>
-        </div>
-        <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Versión mini. El juego completo está en Google Play.</p><i class="ranura"></i></div>
-        <div class="base"></div>
-      </div>
-    </div>
-    <div class="alfombra" aria-hidden="true"></div>
-  </section>
-
-  <!-- El taller: juegos en desarrollo. Cuando uno salga, cambia su etiqueta y agrégale el enlace a la tienda. -->
-  <section id="taller" class="sala sala-naranja">
-    <div class="ancho taller">
-      <h2>Estos tres siguen en el taller.</h2>
-      <p class="entrada">Todavía los estamos haciendo. Lo que ves en cada pantalla es el juego de verdad.</p>
-      <div class="proyectos">
-        <article class="proyecto">
-          <div class="ficha">
-            <p class="etiqueta">En desarrollo</p>
-            <h3>Brotecitos</h3>
-            <p>Un jardín para relajarte. Junta plantas iguales, hazlas florecer y regálalas a tus amigos.</p>
+          <b>World Cup Merge</b><span>Ya en Google Play</span>
+        </a></li>
+        <li><a class="mini" href="juegos/bang-bang-shooter/">
+          <div class="maquina maquina-mini maquina-bang">
+            <div class="marquesina marquesina-bang"><img src="assets/juegos/logo-bang-bang.webp" alt="" width="424" height="140"></div>
+            <div class="pantalla"><img src="assets/juegos/bang-mini.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
+            <div class="base"></div>
           </div>
-          <div class="maquina maquina-chica maquina-brotes">
+          <b>Bang Bang Shooter</b><span>Ya en Google Play</span>
+        </a></li>
+        <li><a class="mini" href="juegos/brotecitos/">
+          <div class="maquina maquina-mini maquina-brotes">
             <div class="marquesina" aria-hidden="true"><span>Brotecitos</span></div>
-            <div class="pantalla">
-              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/brotecitos.webp" aria-label="Partida de Brotecitos: se juntan plantas iguales y un zorrito recibe un girasol">
-                <source src="assets/juegos/brotecitos.mp4" type="video/mp4">
-                <source src="assets/juegos/brotecitos.webm" type="video/webm">
-              </video>
-            </div>
-            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Brotecitos">Pausar</button></div>
+            <div class="pantalla"><img src="assets/juegos/brotecitos.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
             <div class="base"></div>
           </div>
-        </article>
-        <article class="proyecto">
-          <div class="ficha">
-            <p class="etiqueta">En desarrollo</p>
-            <h3>Mila &amp; Churro</h3>
-            <p>Sigue el olfato de Churro por toda la isla y desentierra tesoros perdidos con historia.</p>
-          </div>
-          <div class="maquina maquina-chica maquina-tesoros">
+          <b>Brotecitos</b><span>En desarrollo</span>
+        </a></li>
+        <li><a class="mini" href="juegos/mila-y-churro/">
+          <div class="maquina maquina-mini maquina-tesoros">
             <div class="marquesina" aria-hidden="true"><span>Mila &amp; Churro</span></div>
-            <div class="pantalla">
-              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/mila.webp" aria-label="Partida de Mila y Churro: escarban en la isla, sale una tetera y la limpian">
-                <source src="assets/juegos/mila.mp4" type="video/mp4">
-                <source src="assets/juegos/mila.webm" type="video/webm">
-              </video>
-            </div>
-            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Mila &amp; Churro">Pausar</button></div>
+            <div class="pantalla"><img src="assets/juegos/mila-2.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
             <div class="base"></div>
           </div>
-        </article>
-        <article class="proyecto">
-          <div class="ficha">
-            <p class="etiqueta">En desarrollo</p>
-            <h3>Farolitos</h3>
-            <p>Pasea en barca de noche, junta luciérnagas y enciende las islas dormidas.</p>
-          </div>
-          <div class="maquina maquina-chica maquina-faros">
+          <b>Mila &amp; Churro</b><span>En desarrollo</span>
+        </a></li>
+        <li><a class="mini" href="juegos/farolitos/">
+          <div class="maquina maquina-mini maquina-faros">
             <div class="marquesina" aria-hidden="true"><span>Farolitos</span></div>
-            <div class="pantalla">
-              <video muted loop playsinline preload="none" width="488" height="812" poster="assets/juegos/farolitos.webp" aria-label="Partida de Farolitos: la barca junta luciérnagas, la isla se enciende y despierta el búho">
-                <source src="assets/juegos/farolitos.mp4" type="video/mp4">
-                <source src="assets/juegos/farolitos.webm" type="video/webm">
-              </video>
-            </div>
-            <div class="tablero"><i class="palanca"></i><p class="aviso">Partida real del juego</p><button class="pausa" aria-label="Pausar la partida de Farolitos">Pausar</button></div>
+            <div class="pantalla"><img src="assets/juegos/farolitos-2.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
             <div class="base"></div>
           </div>
-        </article>
-      </div>
+          <b>Farolitos</b><span>En desarrollo</span>
+        </a></li>
+      </ul>
     </div>
     <div class="alfombra" aria-hidden="true"></div>
   </section>
 
-  <!-- La máquina tapada: el lugar libre para el juego que sigue -->
-  <section id="proximo" class="oscuro">
-    <div class="escena" aria-hidden="true">
-      <div class="maquina maquina-alta maquina-tapada">
-        <div class="marquesina">?</div><div class="pantalla"><b>?</b></div><div class="tablero"></div><div class="base"></div>
-      </div>
-      <img class="escondida" src="assets/mascota-sorpresa.webp" alt="" loading="lazy">
-      <img class="burb bu1" src="assets/burbuja-turquesa.webp" alt="" loading="lazy">
-      <img class="burb bu2" src="assets/burbuja-naranja.webp" alt="" loading="lazy">
-      <img class="burb bu3" src="assets/burbuja-verde.webp" alt="" loading="lazy">
-      <img class="burb bu4" src="assets/burbuja-azul.webp" alt="" loading="lazy">
-      <div class="alfombra"></div>
-    </div>
-    <div class="sombra" aria-hidden="true"></div>
-    <div class="ancho oscuro-texto">
-      <h2>¿Y esta máquina?</h2>
-      <p class="entrada" id="linterna-texto" role="status">Guarda el lugar del juego que sigue. Alguien se quedó escondido ahí atrás: búscalo con la linterna.</p>
-      <button class="boton boton-linea" id="luz" aria-pressed="false">Encender la luz</button>
-    </div>
-  </section>
-
-  <!-- El estudio y contacto -->
-  <section id="contacto" class="cierre">
+  <section class="cierre">
     <div class="ancho cierre-rejilla">
       <div>
-        <h2>Probamos cada juego hasta que no lo podemos soltar.</h2>
-        <p class="entrada">Somos un estudio independiente. Diseñamos, programamos, dibujamos y ponemos el sonido. ¿Encontraste un error, tienes una idea o quieres escribir de nosotros?</p>
-        <p class="correo"><a href="mailto:enzymaticgames@gmail.com">enzymaticgames@gmail.com</a></p>
+        <h2>Pequeñas reacciones. Grandes juegos.</h2>
+        <p class="entrada">Somos un estudio independiente. Diseñamos, programamos, dibujamos y ponemos el sonido.</p>
         <div class="acciones">
-          <button class="boton boton-linea" id="copiar" data-correo="enzymaticgames@gmail.com">Copiar correo</button>
-          <a class="boton boton-linea" href="https://play.google.com/store/apps/dev?id=8690664211180598855" target="_blank" rel="noopener">Todos los juegos</a>
+          <a class="boton boton-linea" href="estudio/">Conoce el estudio</a>
+          <a class="boton boton-linea" href="contacto/">Escríbenos</a>
         </div>
       </div>
       <img src="assets/mascota-feliz.webp" alt="La mascota de Enzymatic Games: una enzima turquesa con gorra verde" width="560" height="602" loading="lazy">

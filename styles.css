@@ -49,12 +49,21 @@ a { color: var(--link); font-weight: 800; }
 
 /* Barra */
 .barra { position: sticky; top: 0; z-index: 5; background: var(--bg); }
-.barra .ancho { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.barra .ancho { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 32px; min-height: 76px; }
 .logo img { width: 184px; }
-.menu { display: flex; align-items: center; gap: 6px; }
-.menu button { min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--text); font: 800 1rem var(--cuerpo); cursor: pointer; white-space: nowrap; }
-.menu a { padding: 10px 14px; border-radius: 999px; color: var(--text); text-decoration: none; }
-.menu a:hover { background: var(--card); }
+/* La pestaña abierta toma el color de la pared y se une a ella. */
+.pestanas { display: flex; align-self: end; justify-content: center; gap: 6px; }
+.pestanas a { display: grid; place-items: center; min-height: 52px; padding: 8px 24px; border-radius: 18px 18px 0 0; background: var(--card); color: var(--text); font: 700 1.125rem/1.2 var(--titulo); text-decoration: none; }
+.pestanas a:hover { background: #2A4066; }
+.pestanas a[aria-current], .pestanas a.dentro { min-height: 60px; background: var(--pared); color: var(--ink); }
+.pestanas a:focus-visible { outline-offset: -5px; }
+.pestanas a[aria-current]:focus-visible, .pestanas a.dentro:focus-visible { outline-color: var(--ink); }
+.ajustes { display: flex; align-items: center; gap: 10px; }
+.ajustes button { min-height: 44px; padding: 8px 10px; border: 0; background: none; color: var(--text); font: 800 1rem var(--cuerpo); cursor: pointer; white-space: nowrap; }
+.idiomas { display: flex; border-radius: 999px; background: var(--card); }
+.idiomas a { display: grid; place-items: center; min-width: 46px; min-height: 44px; border-radius: 999px; color: var(--text); text-decoration: none; }
+.idiomas a[aria-current] { background: var(--text); color: var(--ink); }
+main:focus { outline: none; }
 
 /* Salas: pared de color y alfombra */
 .sala { position: relative; overflow: clip; color: var(--ink); --focus: #1F5FD6; }
@@ -139,6 +148,73 @@ a { color: var(--link); font-weight: 800; }
 .maquina-faros .marquesina { background-image: url('assets/juegos/fa-marquesina.webp'); }
 .maquina-faros .marquesina span { color: #FFF4CF; }
 
+.ficha h3 a { color: inherit; font-weight: inherit; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.maquina-wcm { --m: var(--naranja); --m2: #D97708; }
+.maquina-bang { --m: #D766F0; --m2: #A83FC0; }
+
+/* Filas de máquinas que llevan a cada juego */
+.vestibulo { position: relative; z-index: 1; padding-top: 72px; }
+.vestibulo h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: .95; }
+.vestibulo .entrada { margin-top: 18px; font-weight: 600; }
+.fila { display: grid; gap: 28px; margin: 40px 0 0; padding: 0 0 26px; list-style: none; }
+.fila-5 { grid-template-columns: repeat(5, 1fr); }
+.fila-4 { grid-template-columns: repeat(4, 1fr); gap: 44px; }
+.mini { display: flex; flex-direction: column-reverse; height: 100%; color: var(--ink); text-decoration: none; }
+.mini b { font: 800 1.45rem/1.1 var(--titulo); }
+.mini > span { font-weight: 800; margin-bottom: 2px; }
+.mini .maquina { margin-top: 18px; transition: translate .2s; }
+.mini:hover .maquina { translate: 0 -10px; }
+.mini:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.maquina-mini .marquesina { height: 74px; margin-inline: -6px; border-width: 5px; border-radius: 14px 14px 6px 6px; background-position: center; background-size: cover; }
+.maquina-mini .marquesina-bang img { height: 52px; }
+.maquina-mini .marquesina span { font-size: 1.5rem; -webkit-text-stroke-width: 6px; }
+.maquina-mini .pantalla { padding: 7px; border-inline-width: 8px; }
+.maquina-mini .pantalla img { width: 100%; height: auto; aspect-ratio: 488 / 560; object-fit: cover; border-radius: 8px; }
+.maquina-mini .tablero { justify-content: space-between; min-height: 54px; margin-inline: -8px; padding: 8px 14px; border-bottom-width: 7px; }
+.maquina-mini .palanca { scale: .8; }
+.maquina-mini .ranura { scale: .72; }
+.maquina-mini .base { height: 44px; margin-inline: 8px; }
+
+/* Juegos que ya salieron */
+.estrenos { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.45fr; gap: 36px 72px; align-items: end; padding-top: 48px; }
+.estrenos h1 { grid-column: 1 / -1; }
+.estreno { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.estreno .ficha { order: -1; align-self: start; }
+.estreno .ficha h2 { font-size: 2.4rem; line-height: 1; }
+.estreno .acciones { margin-top: 12px; }
+.estreno .maquina { align-self: end; display: block; color: inherit; text-decoration: none; }
+.estreno .pantalla img { width: 100%; height: auto; border-radius: 12px; }
+.estreno-wcm .maquina { max-width: 380px; margin-inline: 0; }
+.estreno-wcm .pantalla img { aspect-ratio: 540 / 640; object-fit: cover; object-position: 50% 70%; }
+
+/* Capturas y listas sobre fondo oscuro */
+.detalles { padding-block: clamp(56px, 7vw, 96px); background: var(--bg); }
+.detalles .entrada { margin-top: 14px; }
+.capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 40px; }
+.capturas-4 { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.capturas figure { margin: 0; }
+.capturas img { width: 100%; border-radius: 20px; }
+.capturas-4 img { aspect-ratio: 540 / 890; object-fit: cover; }
+.capturas figcaption { margin-top: 16px; }
+.capturas b { display: block; font: 800 1.375rem/1.15 var(--titulo); margin-bottom: 4px; }
+.pasos, .temas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin: 40px 0 0; padding: 0; list-style: none; }
+.pasos img { width: 72px; margin-bottom: 14px; }
+.pasos p { margin-top: 6px; }
+.temas { grid-template-columns: repeat(3, 1fr); }
+.temas a { display: inline-block; padding-block: 8px; font: 800 1.5rem/1.15 var(--titulo); }
+
+/* Paredes de los juegos en desarrollo */
+.sala-rosa { background: repeating-conic-gradient(from 0deg at 72% 46%, #FF9DBA 0 9deg, #FFB3CA 9deg 18deg); }
+.sala-cielo { background: repeating-conic-gradient(from 0deg at 72% 46%, #8FE0E6 0 9deg, #A8EAEE 9deg 18deg); }
+.sala-noche { background: repeating-conic-gradient(from 0deg at 72% 46%, #A99DF2 0 9deg, #BAB0F7 9deg 18deg); }
+.sala-mas { background: repeating-conic-gradient(from 2deg at 50% 38%, #FB9A2B 0 9deg, #FFAE50 9deg 18deg); }
+.cartel .etiqueta { justify-self: start; }
+.sala-rejilla .maquina-chica .marquesina { height: 118px; }
+/* La máquina del mismo color que la pared necesita otro cuerpo. */
+.sala-rosa .maquina-brotes { --m: #5FBE3C; --m2: #3F8F23; }
+.sala-cielo .maquina-tesoros { --m: #FF7F92; --m2: #C24A60; }
+.sala-noche .maquina-faros { --m: #FFD84D; --m2: #D9A514; }
+
 /* La máquina a oscuras */
 .oscuro { --x: 50%; --y: 62%; position: relative; min-height: 760px; overflow: clip; background: #05080f; touch-action: pan-y; }
 .escena, .sombra { position: absolute; inset: 0; }
@@ -165,6 +241,9 @@ a { color: var(--link); font-weight: 800; }
 .cierre h2 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: .98; }
 .cierre .entrada { margin-top: 18px; font-weight: 600; max-width: 52ch; }
 .cierre img { margin-bottom: -40px; }
+.cierre h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: .95; }
+.cierre .acciones { margin-top: 26px; }
+.cierre-naranja { background: var(--naranja); }
 .correo { margin: 26px 0; font: 800 clamp(1.45rem, 4.4vw, 2.6rem)/1.1 var(--titulo); }
 .correo a { color: inherit; font-weight: inherit; text-decoration-thickness: 3px; text-underline-offset: .14em; }
 .pie { position: relative; padding-block: 36px; background: var(--bg); }
@@ -172,7 +251,9 @@ a { color: var(--link); font-weight: 800; }
 .pie img { width: 184px; }
 .pie p { color: var(--muted); }
 
-/* Privacidad */
+/* Privacidad y página de error */
+.error { display: grid; justify-items: center; text-align: center; }
+.error .boton { margin-top: 12px; }
 .legal { width: min(720px, 100% - 40px); margin: 0 auto; padding-block: 48px 96px; }
 .legal h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.05; }
 .legal h2 { margin-top: 32px; font-size: 1.375rem; }
@@ -185,6 +266,18 @@ a { color: var(--link); font-weight: 800; }
   .cartel { gap: 14px; padding-bottom: 0; }
   .evolucion { display: none; }
   .maquina-alta, .maquina-chica { max-width: 420px; }
+  .barra .ancho { grid-template-columns: 1fr auto; }
+  .pestanas { grid-column: 1 / -1; grid-row: 2; gap: 4px; }
+  .pestanas a { flex: 1 1 auto; min-height: 46px; padding: 6px 8px; }
+  .pestanas a[aria-current], .pestanas a.dentro { min-height: 50px; }
+  html { scroll-padding-top: 130px; }
+  .vestibulo { padding-top: 56px; }
+  .fila-4, .fila-5 { grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+  .estrenos { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 36px; }
+  .estreno { display: grid; grid-row: auto; grid-template-rows: none; gap: 22px; }
+  .estreno + .estreno { margin-top: 24px; }
+  .estreno .maquina { max-width: 420px; margin-inline: auto; }
+  .capturas-4, .pasos { grid-template-columns: repeat(2, 1fr); }
   .taller { padding-top: 56px; }
   .proyectos { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .proyecto { display: block; width: min(420px, 100%); margin-inline: auto; }
@@ -195,22 +288,32 @@ a { color: var(--link); font-weight: 800; }
   .cierre img { width: 220px; margin-inline: auto; }
 }
 @media (max-width: 640px) {
-  .barra .ancho { min-height: 64px; }
+  .barra .ancho { min-height: 64px; padding-top: 8px; row-gap: 8px; }
   .logo img { width: 142px; }
-  .menu { gap: 0; }
-  .menu a[href="#bang-bang"] { display: none; }
-  .menu a, .menu button { padding: 10px; font-size: .95rem; }
+  .pestanas a { font-size: 1rem; }
+  .ajustes { gap: 4px; }
+  .ajustes button { padding: 8px 6px; font-size: .95rem; }
+  .idiomas a { min-width: 40px; }
+  .fila-4, .fila-5 { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  .fila-5 li:last-child { grid-column: 1 / -1; width: calc(50% - 12px); margin-inline: auto; }
+  .mini b { font-size: 1.2rem; }
+  .mini > span { font-size: .95rem; }
+  .capturas, .temas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .capturas-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .capturas-4 img { border-radius: 14px; }
+  .capturas-4 b { font-size: 1.15rem; }
+  .pasos { gap: 28px 20px; }
   .cartel h1 { font-size: 3.1rem; }
   .cartel .entrada { font-size: 1.06rem; line-height: 1.45; }
-  .maquina { width: calc(100% - 24px); }
-  .marquesina { height: 92px; }
-  .marquesina-bang img { height: 66px; }
-  .pantalla { padding: 8px; border-inline-width: 8px; }
+  .maquina:not(.maquina-mini) { width: calc(100% - 24px); }
+  .maquina:not(.maquina-mini) .marquesina { height: 92px; }
+  .maquina:not(.maquina-mini) .marquesina-bang img { height: 66px; }
+  .maquina:not(.maquina-mini) .pantalla { padding: 8px; border-inline-width: 8px; }
   .fin { inset: 8px; gap: 8px; }
   .fin .boton { min-height: 46px; padding: 8px 20px; }
   .maquina-ancha .fin-titulo { font-size: 1.4rem; } .maquina-ancha .fin-puntos { font-size: 1rem; }
   .maquina-ancha .fin { grid-template-columns: 1fr 1fr; gap: 4px 8px; padding: 8px; } .maquina-ancha .fin p { grid-column: 1 / -1; } .maquina-ancha .fin .boton { width: 100%; min-height: 44px; padding: 6px 8px; font-size: 1rem; }
-  .tablero { padding: 10px 16px; gap: 14px; }
+  .maquina:not(.maquina-mini) .tablero { padding: 10px 16px; gap: 14px; }
   .acciones .boton { flex: 1 1 100%; }
   .maquina-tapada { right: 5%; width: 210px; } .maquina-tapada .pantalla { height: 200px; } .maquina-tapada .pantalla b { font-size: 8rem; }
   .escondida { left: 4%; width: 130px; }

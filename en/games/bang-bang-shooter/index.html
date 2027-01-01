@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D1626">
+<title>Bang Bang Shooter | Enzymatic Games</title>
+<meta name="description" content="Android platformer. Jump, fly, drive and shoot. Try a mini version right here.">
+<link rel="canonical" href="https://enzymaticgames.com/en/games/bang-bang-shooter/">
+<link rel="alternate" hreflang="es" href="https://enzymaticgames.com/juegos/bang-bang-shooter/">
+<link rel="alternate" hreflang="en" href="https://enzymaticgames.com/en/games/bang-bang-shooter/">
+<link rel="alternate" hreflang="x-default" href="https://enzymaticgames.com/juegos/bang-bang-shooter/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enzymatic Games">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Bang Bang Shooter | Enzymatic Games">
+<meta property="og:description" content="Android platformer. Jump, fly, drive and shoot. Try a mini version right here.">
+<meta property="og:url" content="https://enzymaticgames.com/en/games/bang-bang-shooter/">
+<meta property="og:image" content="https://enzymaticgames.com/assets/redes-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../assets/fuentes/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+<body style="--pared: #35C9AE">
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header class="barra">
+  <div class="ancho">
+    <a href="../../../en/" class="logo"><img src="../../../assets/logo-horizontal.webp" alt="Enzymatic Games, home" width="520" height="126"></a>
+    <nav class="pestanas" aria-label="Pages"><a href="../../../en/">Home</a><a href="../../../en/games/" class="dentro">Games</a><a href="../../../en/studio/">Studio</a><a href="../../../en/contact/">Contact</a></nav>
+    <div class="ajustes">
+      <button id="sonido" aria-pressed="true">Sound: on</button>
+      <nav class="idiomas" aria-label="Language"><a href="../../../juegos/bang-bang-shooter/" lang="es" hreflang="es" aria-label="Español">ES</a><a href="../../../en/games/bang-bang-shooter/" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<section class="sala sala-turquesa">
+    <div class="ancho sala-rejilla invertida">
+      <div class="cartel">
+        <h1>Bang Bang Shooter</h1>
+        <p class="entrada">Here they come. Take aim! Tap the monsters before they reach you.</p>
+        <div class="acciones">
+          <button class="boton con-moneda" data-maquina="bang"><img src="../../../assets/logo-moneda.webp" alt="" width="1000" height="1000">Play here</button>
+          <a class="boton boton-linea" href="https://play.google.com/store/apps/details?id=com.bang.bangshooter&amp;hl=en" target="_blank" rel="noopener">Get it on Google Play</a>
+        </div>
+      </div>
+
+      <div class="maquina maquina-ancha" id="maquina-bang">
+        <div class="marquesina marquesina-bang"><img src="../../../assets/juegos/logo-bang-bang.webp" alt="Bang Bang Shooter" width="424" height="140"></div>
+        <div class="pantalla">
+          <canvas id="bang" width="930" height="588" tabindex="0" role="img" aria-label="Mini version of Bang Bang Shooter. With a keyboard: arrows to aim and space to shoot."></canvas>
+          <div class="fin" hidden>
+            <p class="fin-titulo"></p>
+            <p class="fin-puntos"></p>
+            <button class="boton boton-claro" data-otra>Play again</button>
+            <a class="boton" href="https://play.google.com/store/apps/details?id=com.bang.bangshooter&amp;hl=en" target="_blank" rel="noopener">Get it on my phone</a>
+          </div>
+        </div>
+        <div class="tablero"><i class="palanca"></i><p class="aviso" role="status">Mini version. The full game is on Google Play.</p><i class="ranura"></i></div>
+        <div class="base"></div>
+      </div>
+    </div>
+    <div class="alfombra" aria-hidden="true"></div>
+  </section>
+  <section class="detalles">
+    <div class="ancho">
+      <h2>This is the full game.</h2>
+      <p class="entrada">It’s a platformer: run, jump the gaps and finish every level.</p>
+      <div class="capturas ">
+        <figure><img src="../../../assets/juegos/bang-1.webp" alt="The hero facing three monsters and a bridge" width="960" height="540" loading="lazy"><figcaption><b>Shoot and grab coins</b>Every level has its own monsters and traps.</figcaption></figure>
+        <figure><img src="../../../assets/juegos/bang-3.webp" alt="The hero flying over the water" width="960" height="540" loading="lazy"><figcaption><b>Fly</b>Cross the water with the jetpack.</figcaption></figure>
+        <figure><img src="../../../assets/juegos/bang-4.webp" alt="The hero driving a red car after monsters" width="960" height="540" loading="lazy"><figcaption><b>Drive</b>There are several vehicles to move faster.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sala sala-mas">
+    <div class="ancho vestibulo">
+      <h2>There are more machines.</h2>
+      <ul class="fila fila-4">
+        <li><a class="mini" href="../../../en/games/world-cup-merge/">
+          <div class="maquina maquina-mini maquina-wcm">
+            <div class="marquesina marquesina-wcm"><img src="../../../assets/juegos/marquesina-wcm.webp" alt="" width="700" height="344"></div>
+            <div class="pantalla"><img src="../../../assets/juegos/wcm-2.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
+            <div class="base"></div>
+          </div>
+          <b>World Cup Merge</b><span>On Google Play</span>
+        </a></li>
+        <li><a class="mini" href="../../../en/games/brotecitos/">
+          <div class="maquina maquina-mini maquina-brotes">
+            <div class="marquesina" aria-hidden="true"><span>Brotecitos</span></div>
+            <div class="pantalla"><img src="../../../assets/juegos/brotecitos-en.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
+            <div class="base"></div>
+          </div>
+          <b>Brotecitos</b><span>In development</span>
+        </a></li>
+        <li><a class="mini" href="../../../en/games/mila-and-churro/">
+          <div class="maquina maquina-mini maquina-tesoros">
+            <div class="marquesina" aria-hidden="true"><span>Mila &amp; Churro</span></div>
+            <div class="pantalla"><img src="../../../assets/juegos/mila-2.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
+            <div class="base"></div>
+          </div>
+          <b>Mila &amp; Churro</b><span>In development</span>
+        </a></li>
+        <li><a class="mini" href="../../../en/games/farolitos/">
+          <div class="maquina maquina-mini maquina-faros">
+            <div class="marquesina" aria-hidden="true"><span>Farolitos</span></div>
+            <div class="pantalla"><img src="../../../assets/juegos/farolitos-2.webp" alt="" width="488" height="560" loading="lazy"></div>
+            <div class="tablero"><i class="palanca"></i><i class="ranura"></i></div>
+            <div class="base"></div>
+          </div>
+          <b>Farolitos</b><span>In development</span>
+        </a></li>
+      </ul>
+    </div>
+    <div class="alfombra" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="../../../assets/logo-horizontal.webp" alt="Enzymatic Games" width="520" height="126" loading="lazy">
+    <a href="../../../en/privacy.html">Privacy policy</a>
+    <p>© 2026 Enzymatic Games</p>
+  </div>
+</footer>
+
+<script src="../../../script.js"></script>
+</body>
+</html>
