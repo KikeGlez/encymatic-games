@@ -1,5 +1,8 @@
-// La política de privacidad vivía en #privacidad. Los enlaces viejos siguen llegando.
-if (location.hash === '#privacidad') location.replace('privacidad.html');
+// Todas las páginas usan este archivo. Cada parte arranca solo si su elemento está en la página.
+(() => {
+const RAIZ = new URL('.', document.currentScript.src).href;
+const INGLES = document.documentElement.lang === 'en';
+const t = (es, en) => INGLES ? en : es;
 
 const $ = id => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,17 +11,17 @@ const LETRA = '"Baloo 2", system-ui, sans-serif';
 
 function imagen(nombre) {
   const i = new Image();
-  i.src = `assets/juegos/${nombre}.webp`;
+  i.src = `${RAIZ}assets/juegos/${nombre}.webp`;
   return i;
 }
 const lista = i => i.complete && i.naturalWidth > 0;
 
 /* ---------- Sonido ---------- */
 let audio = null, conSonido = true;
-$('sonido').addEventListener('click', e => {
+$('sonido')?.addEventListener('click', e => {
   conSonido = !conSonido;
   e.currentTarget.setAttribute('aria-pressed', conSonido);
-  e.currentTarget.textContent = conSonido ? 'Sonido: sí' : 'Sonido: no';
+  e.currentTarget.textContent = conSonido ? t('Sonido: sí', 'Sound: on') : t('Sonido: no', 'Sound: off');
 });
 function tono(desde, hasta, dura, tipo = 'triangle', espera = 0) {
   if (!conSonido || !audio) return;
@@ -100,7 +103,7 @@ class Maquina {
     c.strokeText(texto, x, y);
     c.fillStyle = color; c.fillText(texto, x, y);
   }
-  invitar() { this.letra('METE LA MONEDA', this.ancho / 2, this.alto * .47, this.ancho * this.grande, '#FFD84D'); }
+  invitar() { this.letra(t('METE LA MONEDA', 'INSERT COIN'), this.ancho / 2, this.alto * .47, this.ancho * this.grande, '#FFD84D'); }
   estallar(x, y, color, cuantas) {
     if (quieto.matches) return;
     for (let i = 0; i < cuantas; i++) {
@@ -133,10 +136,12 @@ class Maquina {
       try { localStorage.setItem('record-' + this.id, this.record); } catch { /* sin guardar */ }
     }
     this.fin.querySelector('.fin-titulo').textContent = titulo;
-    this.fin.querySelector('.fin-puntos').textContent = nuevo ? `¡Nuevo récord! ${this.puntos} puntos` : `${this.puntos} puntos. Récord: ${this.record}`;
+    this.fin.querySelector('.fin-puntos').textContent = nuevo
+      ? t('¡Nuevo récord! ', 'New high score! ') + this.puntos + t(' puntos', ' points')
+      : this.puntos + t(' puntos. Récord: ', ' points. Best: ') + this.record;
     this.fin.hidden = false;
     this.fin.querySelector('[data-otra]').focus({ preventScroll: true });
-    this.aviso.textContent = 'Casi. ¿Otra reacción?';
+    this.aviso.textContent = t('Casi. ¿Otra reacción?', 'So close. One more reaction?');
     tono(420, 110, .6, 'sawtooth');
   }
   punto(e) {
@@ -156,7 +161,7 @@ class Merge extends Maquina {
   constructor() {
     super('merge', 300, 399.3);
     this.grande = .105;
-    this.ayuda = 'Apunta y suelta. Junta dos balones iguales.';
+    this.ayuda = t('Apunta y suelta. Junta dos balones iguales.', 'Aim and drop. Merge two matching balls.');
     this.izq = 27; this.der = 273; this.piso = 385; this.linea = 136;
     this.preparar();
     const l = this.lienzo;
@@ -212,7 +217,7 @@ class Merge extends Maquina {
       b.salto = Math.max(0, b.salto - dt * 4);
       b.alto = b.edad > 1 && b.y - b.r < this.linea ? b.alto + dt : 0;
       if (b.alto > 1.3) {
-        if (this.jugando) this.terminar('¡Se llenó la portería!');
+        if (this.jugando) this.terminar(t('¡Se llenó la portería!', 'The goal is full!'));
         else this.preparar();
         return;
       }
@@ -268,7 +273,7 @@ class Merge extends Maquina {
     if (!this.jugando) return;
     this.puntos += n === BALONES.length ? 500 : gana;
     tono(260 + n * 70, 520 + n * 110, .16);
-    if (n === BALONES.length) { this.flotar('¡GOOOL! +500', 150, 210, 32, '#FFD84D'); [523, 659, 784, 1047].forEach((f, i) => tono(f, f, .18, 'square', i * .11)); }
+    if (n === BALONES.length) { this.flotar(t('¡GOOOL! +500', 'GOOOAL! +500'), 150, 210, 32, '#FFD84D'); [523, 659, 784, 1047].forEach((f, i) => tono(f, f, .18, 'square', i * .11)); }
     else this.flotar(this.combo > 1 ? `Combo x${this.combo}` : '+' + gana, x, y - 8, this.combo > 1 ? 22 : 17, this.combo > 1 ? '#FFD84D' : '#fff');
   }
   balon(c, n, x, y, giro, escala = 1) {
@@ -290,7 +295,7 @@ class Merge extends Maquina {
     for (const b of this.balones) this.balon(c, b.n, b.x, b.y, b.giro, 1 + Math.sin(b.salto * 3.1) * .16);
     if (this.jugando) {
       this.letra(String(this.puntos), 14, 24, 26, '#fff', 'left');
-      this.letra('Sigue', 238, 22, 14, '#fff', 'right');
+      this.letra(t('Sigue', 'Next'), 238, 22, 14, '#fff', 'right');
       this.balon(c, this.sigue, 266, 24, 0, Math.min(1, 18 / BALONES[this.sigue].r));
     }
   }
@@ -308,7 +313,7 @@ class Bang extends Maquina {
   constructor() {
     super('bang', 930, 588);
     this.grande = .085;
-    this.ayuda = 'Toca a los monstruos para disparar. Tienes 3 vidas.';
+    this.ayuda = t('Toca a los monstruos para disparar. Tienes 3 vidas.', 'Tap the monsters to shoot. You have 3 lives.');
     this.suelo = 440; this.arma = { x: 214, y: 372 };
     this.preparar();
     const l = this.lienzo;
@@ -392,7 +397,7 @@ class Bang extends Maquina {
     this.monstruos = this.monstruos.filter(m => !m.ido);
     this.balas = this.balas.filter(b => !b.ido);
     this.monedas = this.monedas.filter(o => o.vida > 0);
-    if (this.jugando && this.vidas <= 0) this.terminar('¡Te alcanzaron!');
+    if (this.jugando && this.vidas <= 0) this.terminar(t('¡Te alcanzaron!', 'They got you!'));
   }
   centro(m) { return MONSTRUOS[m.t].vuela ? m.y : this.suelo - 60; }
   dibujar(c) {
@@ -420,7 +425,7 @@ class Bang extends Maquina {
     if (!this.jugando) return;
     if (lista(ORO)) c.drawImage(ORO, 22, 18, 56, 56);
     this.letra(String(this.puntos), 92, 48, 46, '#fff', 'left');
-    this.letra('Vidas ' + this.vidas, 905, 48, 38, '#fff', 'right');
+    this.letra(t('Vidas ', 'Lives ') + this.vidas, 905, 48, 38, '#fff', 'right');
     c.strokeStyle = '#0D1626'; c.lineWidth = 5;
     c.beginPath(); c.arc(this.mira.x, this.mira.y, 20, 0, 7); c.stroke();
     c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
@@ -428,7 +433,9 @@ class Bang extends Maquina {
 }
 
 /* ---------- Meter la moneda ---------- */
-const maquinas = { merge: new Merge(), bang: new Bang() };
+const maquinas = {};
+if ($('merge')) maquinas.merge = new Merge();
+if ($('bang')) maquinas.bang = new Bang();
 let volando = false;
 function meter(maquina, desde) {
   if (volando) return;
@@ -436,7 +443,7 @@ function meter(maquina, desde) {
   desde ??= document.querySelector(`[data-maquina="${maquina.id}"] img`);
   const a = desde.getBoundingClientRect();
   // En pantallas chicas, la máquina puede estar fuera de vista.
-  const p = maquina.lienzo.getBoundingClientRect(), barra = 70;
+  const p = maquina.lienzo.getBoundingClientRect(), barra = document.querySelector('.barra').offsetHeight;
   if (p.top < barra || p.bottom > innerHeight) {
     const top = scrollY + (p.height > innerHeight - barra ? p.top - barra : p.top - barra - (innerHeight - barra - p.height) / 2);
     scrollTo({ top, behavior: quieto.matches ? 'auto' : 'smooth' });
@@ -471,8 +478,8 @@ document.querySelectorAll('.maquina-chica').forEach(m => {
   let parado = quieto.matches, visible = false;
   const pon = () => {
     if (visible && !parado) video.play().catch(() => { parado = true; pon(); }); else video.pause();
-    boton.textContent = parado ? 'Ver' : 'Pausar';
-    boton.setAttribute('aria-label', boton.getAttribute('aria-label').replace(/^\S+/, boton.textContent));
+    boton.textContent = parado ? t('Ver', 'Play') : t('Pausar', 'Pause');
+    boton.setAttribute('aria-label', t(`${boton.textContent} la partida de ${boton.dataset.juego}`, `${boton.textContent} the ${boton.dataset.juego} video`));
   };
   const cambia = () => { parado = !parado; pon(); };
   boton.addEventListener('click', cambia);
@@ -481,32 +488,35 @@ document.querySelectorAll('.maquina-chica').forEach(m => {
 });
 
 /* ---------- Linterna ---------- */
-const oscuro = $('proximo'), escondida = oscuro.querySelector('.escondida'), textoLinterna = $('linterna-texto');
-function encontrada() { textoLinterna.textContent = '¡Me encontraste! Vuelve pronto: aquí se va a encender otro juego.'; }
-oscuro.addEventListener('pointermove', alumbrar);
-oscuro.addEventListener('pointerdown', alumbrar);
-function alumbrar(e) {
-  const s = oscuro.getBoundingClientRect(), m = escondida.getBoundingClientRect();
-  oscuro.style.setProperty('--x', e.clientX - s.left + 'px');
-  oscuro.style.setProperty('--y', e.clientY - s.top + 'px');
-  if (Math.hypot(e.clientX - m.left - m.width / 2, e.clientY - m.top - m.height / 2) < m.width * .55) encontrada();
+const oscuro = $('proximo');
+if (oscuro) {
+  const escondida = oscuro.querySelector('.escondida'), textoLinterna = $('linterna-texto');
+  function encontrada() { textoLinterna.textContent = t('¡Me encontraste! Vuelve pronto: aquí se va a encender otro juego.', 'You found me! Come back soon: another game will light up here.'); }
+  oscuro.addEventListener('pointermove', alumbrar);
+  oscuro.addEventListener('pointerdown', alumbrar);
+  function alumbrar(e) {
+    const s = oscuro.getBoundingClientRect(), m = escondida.getBoundingClientRect();
+    oscuro.style.setProperty('--x', e.clientX - s.left + 'px');
+    oscuro.style.setProperty('--y', e.clientY - s.top + 'px');
+    if (Math.hypot(e.clientX - m.left - m.width / 2, e.clientY - m.top - m.height / 2) < m.width * .55) encontrada();
+  }
+  $('luz').addEventListener('click', e => {
+    const luz = oscuro.classList.toggle('con-luz');
+    e.currentTarget.setAttribute('aria-pressed', luz);
+    e.currentTarget.textContent = luz ? t('Apagar la luz', 'Turn off the light') : t('Encender la luz', 'Turn on the light');
+    if (luz) encontrada();
+  });
 }
-$('luz').addEventListener('click', e => {
-  const luz = oscuro.classList.toggle('con-luz');
-  e.currentTarget.setAttribute('aria-pressed', luz);
-  e.currentTarget.textContent = luz ? 'Apagar la luz' : 'Encender la luz';
-  if (luz) encontrada();
-});
 
 /* ---------- Copiar correo ---------- */
 const copiar = $('copiar');
-copiar.addEventListener('click', async () => {
+copiar?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copiar.dataset.correo);
-    copiar.textContent = 'Correo copiado';
+    copiar.textContent = t('Correo copiado', 'Email copied');
   } catch {
-    copiar.textContent = 'Selecciona el correo para copiarlo';
+    copiar.textContent = t('Selecciona el correo para copiarlo', 'Select the email to copy it');
   }
-  setTimeout(() => { copiar.textContent = 'Copiar correo'; }, 2500);
+  setTimeout(() => { copiar.textContent = t('Copiar correo', 'Copy email'); }, 2500);
 });
-
+})();
